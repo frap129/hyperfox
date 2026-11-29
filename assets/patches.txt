@@ -18,7 +18,6 @@ patches/eme-permission.patch
 patches/extensions-setUninstallURL.patch
 patches/firefox-in-UA.patch
 patches/fpp-canvas-fix.patch
-patches/fullpage-translations-customization.patch
 patches/include-policy-deletion.patch
 patches/jit-permission.patch
 patches/letterboxing-restore.patch
