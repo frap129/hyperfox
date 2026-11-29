@@ -34,15 +34,14 @@ jobs:
           persist-credentials: false
 
       - name: Test Build
-        if: forgejo.ref_name != 'beta'
+        env:
+          IS_BETA: ${{ forgejo.ref_name == 'beta' && 'true' || 'false' }}
         run: |
-          make build TARGET=x86_64-pc-linux-gnu
-          make package
-
-      - name: Test Build (beta)
-        if: forgejo.ref_name == 'beta'
-        run: |
-          make build TARGET=x86_64-pc-linux-gnu FF_CHANNEL=candidates
+          if [ "$IS_BETA" = "true" ]; then
+            make build TARGET=x86_64-pc-linux-gnu FF_CHANNEL=candidates
+          else
+            make build TARGET=x86_64-pc-linux-gnu
+          fi
           make package
 
       - name: Upload artifacts
@@ -65,15 +64,14 @@ jobs:
           persist-credentials: false
 
       - name: Test Build
-        if: forgejo.ref_name != 'beta'
+        env:
+          IS_BETA: ${{ forgejo.ref_name == 'beta' && 'true' || 'false' }}
         run: |
-          make build TARGET=x86_64-pc-windows-msvc
-          make package
-
-      - name: Test Build (beta)
-        if: forgejo.ref_name == 'beta'
-        run: |
-          make build TARGET=x86_64-pc-windows-msvc FF_CHANNEL=candidates
+          if [ "$IS_BETA" = "true" ]; then
+            make build TARGET=x86_64-pc-windows-msvc FF_CHANNEL=candidates
+          else
+            make build TARGET=x86_64-pc-windows-msvc
+          fi
           make package
 
       - name: Upload artifacts
@@ -96,15 +94,14 @@ jobs:
           persist-credentials: false
 
       - name: Test Build
-        if: forgejo.ref_name != 'beta'
+        env:
+          IS_BETA: ${{ forgejo.ref_name == 'beta' && 'true' || 'false' }}
         run: |
-          make build TARGET=aarch64-apple-darwin
-          make package
-
-      - name: Test Build
-        if: forgejo.ref_name == 'beta'
-        run: |
-          make build TARGET=aarch64-apple-darwin FF_CHANNEL=candidates
+          if [ "$IS_BETA" = "true" ]; then
+            make build TARGET=aarch64-apple-darwin FF_CHANNEL=candidates
+          else
+            make build TARGET=aarch64-apple-darwin
+          fi
           make package
 
       - name: Upload artifacts
