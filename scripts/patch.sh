@@ -64,12 +64,6 @@ while read -r file || [ -n "$file" ]; do
   "$patch_cmd" -p1 -i "../$file"
 done < "../assets/patches.txt"
 
-# copy our extra files
-cp ../patches/pref-pane/category-librewolf.svg browser/themes/shared/preferences/category-librewolf.svg
-cp ../patches/pref-pane/librewolf.css browser/themes/shared/preferences/librewolf.css
-cp ../patches/pref-pane/librewolf.inc.xhtml browser/components/preferences/librewolf.inc.xhtml
-cp ../patches/pref-pane/librewolf.js browser/components/preferences/librewolf.js
-
 # Override the firefox version
 printf '%s' "$version" > browser/config/version.txt
 printf '%s-%s' "$version" "$release" > browser/config/version_display.txt
