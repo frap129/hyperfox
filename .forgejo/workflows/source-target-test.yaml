@@ -21,6 +21,7 @@ on:
       - opened
       - synchronize
 
+jobs:
   test-linux:
     if: inputs.Target == 'all' || inputs.Target == 'linux' || inputs.Target == ''
     runs-on: epsilon
