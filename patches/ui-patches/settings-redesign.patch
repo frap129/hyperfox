@@ -14,7 +14,7 @@ index 1a2a6706a8..ef88239e9e 100644
    /**
     * The name of the backup archive file. Should be localized.
 diff --git a/browser/components/controlcenter/content/trustPanel.inc.xhtml b/browser/components/controlcenter/content/trustPanel.inc.xhtml
-index 4ef1b460af..fdef63545f 100644
+index 65f8089b0a..a46e2106e5 100644
 --- a/browser/components/controlcenter/content/trustPanel.inc.xhtml
 +++ b/browser/components/controlcenter/content/trustPanel.inc.xhtml
 @@ -35,7 +35,6 @@
@@ -26,10 +26,10 @@ index 4ef1b460af..fdef63545f 100644
                <label when-connection="secure secure-ev secure-etsi secure-cert-user-overridden chrome file extension net-error-page https-only-error-page"
                       id="trustpanel-header"
 diff --git a/browser/components/preferences/config/about-firefox.mjs b/browser/components/preferences/config/about-firefox.mjs
-index afe64a82b8..d4823f66e8 100644
+index c28905c8da..307eb950a2 100644
 --- a/browser/components/preferences/config/about-firefox.mjs
 +++ b/browser/components/preferences/config/about-firefox.mjs
-@@ -634,14 +634,6 @@ SettingGroupManager.registerGroups({
+@@ -576,14 +576,6 @@ SettingGroupManager.registerGroups({
              control: "moz-box-link",
              supportPage: "preferences",
            },
@@ -104,34 +104,70 @@ index ba733ba019..dfa034e950 100644
    },
    sync: {
 diff --git a/browser/components/preferences/config/appearance.mjs b/browser/components/preferences/config/appearance.mjs
-index 7675fab225..5cd14dd11e 100644
+index 7675fab225..05001f4257 100644
 --- a/browser/components/preferences/config/appearance.mjs
 +++ b/browser/components/preferences/config/appearance.mjs
-@@ -259,6 +259,23 @@ Preferences.addSetting({
+@@ -59,6 +59,8 @@ Preferences.addAll([
+   { id: "layout.css.prefers-color-scheme.content-override", type: "int" },
+   { id: PREF_UI_DENSITY, type: "int" },
+   { id: "browser.touchmode.auto", type: "bool" },
++  { id: "toolkit.legacyUserProfileCustomizations.stylesheets", type: "bool" },
++  { id: "browser.nova.enabled", type: "bool" },
+ ]);
+ 
+ Preferences.addSetting({
+@@ -259,6 +261,37 @@ Preferences.addSetting({
    },
  });
  
-+if (Services.prefs.getBoolPref("browser.settings-redesign.enabled", false)) {
-+  Preferences.addAll([
-+    { id: "toolkit.legacyUserProfileCustomizations.stylesheets", type: "bool" },
-+    { id: "browser.nova.enabled", type: "bool" },
-+  ]);
++Preferences.addSetting({
++  id: "librewolfUserChrome",
++  pref: "toolkit.legacyUserProfileCustomizations.stylesheets",
++});
 +
-+  Preferences.addSetting({
-+    id: "librewolfUserChrome",
-+    pref: "toolkit.legacyUserProfileCustomizations.stylesheets",
-+  });
++Preferences.addSetting({
++  id: "librewolfNova",
++  pref: "browser.nova.enabled",
++});
 +
-+  Preferences.addSetting({
-+    id: "librewolfNova",
-+    pref: "browser.nova.enabled",
-+  });
-+}
++Preferences.addSetting({
++  id: "librewolfRFPWarning",
++  deps: ["librewolfRFP"],
++  visible: ({librewolfRFP}) => {
++    const interval = setInterval(() => {
++      const chooser = document.getElementById("web-appearance-chooser");
++      if (chooser) {
++        clearInterval(interval);
++        if (librewolfRFP.value) {
++          chooser.style.opacity = "0.3";
++          chooser.style.pointerEvents = "none";
++        } else {
++          chooser.style.opacity = "1";
++          chooser.style.pointerEvents = "all";
++        }
++      }
++    }, 100);
++    return librewolfRFP.value;
++  },
++});
 +
  SettingGroupManager.registerGroups({
    appearance: {
      l10nId: "appearance-group2",
-@@ -367,6 +384,14 @@ SettingGroupManager.registerGroups({
+@@ -273,6 +306,12 @@ SettingGroupManager.registerGroups({
+           role: "status",
+         },
+       },
++      {
++        id: "librewolfRFPWarning",
++        l10nId: "librewolf-rfp-warning",
++        supportPage: "rfp-theme",
++        control: "moz-message-bar",
++      },
+       {
+         id: "web-appearance-chooser",
+         control: "moz-visual-picker",
+@@ -367,6 +406,14 @@ SettingGroupManager.registerGroups({
            href: "about:addons",
          },
        },
@@ -182,10 +218,10 @@ index b79df14173..01495040cc 100644
  
    const items = includeIsDefaultPane
 diff --git a/browser/components/preferences/config/languages.mjs b/browser/components/preferences/config/languages.mjs
-index 6edea933fd..745eed61fa 100644
+index 3e873df5b8..6ba40f7087 100644
 --- a/browser/components/preferences/config/languages.mjs
 +++ b/browser/components/preferences/config/languages.mjs
-@@ -831,12 +831,21 @@ Preferences.addSetting(
+@@ -830,12 +830,21 @@ Preferences.addSetting(
  
  Preferences.addSetting({
    id: "offerTranslations",
@@ -208,7 +244,7 @@ index 6edea933fd..745eed61fa 100644
  Preferences.addSetting({
    id: "checkSpelling",
    pref: "layout.spellcheckDefault",
-@@ -963,6 +972,10 @@ SettingGroupManager.registerGroups({
+@@ -962,6 +971,10 @@ SettingGroupManager.registerGroups({
          id: "offerTranslations",
          l10nId: "settings-translations-offer-to-translate-label",
        },
@@ -220,101 +256,104 @@ index 6edea933fd..745eed61fa 100644
          id: "translationsManageButton",
          loadPane: "translations",
 diff --git a/browser/components/preferences/config/privacy.mjs b/browser/components/preferences/config/privacy.mjs
-index 05e461f103..50127d46cb 100644
+index bdcbd11cd7..02aa6b98b7 100644
 --- a/browser/components/preferences/config/privacy.mjs
 +++ b/browser/components/preferences/config/privacy.mjs
-@@ -542,6 +542,90 @@ if (SECURITY_PRIVACY_STATUS_CARD_ENABLED) {
+@@ -482,6 +482,33 @@ Preferences.addAll([
+ 
+   // Privacy segmentation section
+   { id: "browser.dataFeatureRecommendations.enabled", type: "bool" },
++
++  // IPv6
++  { id: "network.dns.disableIPv6", type: "bool" },
++  // Firefox Accounts
++  { id: "identity.fxaccounts.enabled", type: "bool" },
++  // WebGL
++  //{ id: "librewolf.webgl.prompt", type: "bool" }, // Already added (see lw-permissions.patch)
++  { id: "librewolf.webgl.prompt.hide", type: "bool" },
++  // Automatically Update Extensions
++  { id: "extensions.update.enabled", type: "bool" },
++  { id: "extensions.update.autoUpdateDefault", type: "bool" },
++  // XOrigin referrers
++  { id: "network.http.referer.XOriginPolicy", type: "int" },
++  // Harden
++  { id: "privacy.resistFingerprinting.letterboxing", type: "bool" },
++  // Google Safe Browsing
++  //{ id: "browser.safebrowsing.malware.enabled", type: "bool" }, // Already loaded
++  //{ id: "browser.safebrowsing.phishing.enabled", type: "bool" },
++  { id: "browser.safebrowsing.blockedURIs.enabled", type: "bool" },
++  { id: "browser.safebrowsing.provider.google4.gethashURL", type: "string" },
++  { id: "browser.safebrowsing.provider.google4.updateURL", type: "string" },
++  { id: "browser.safebrowsing.provider.google.gethashURL", type: "string" },
++  { id: "browser.safebrowsing.provider.google.updateURL", type: "string" },
++  /**** Prefs that require changing a lockPref ****/
++  // Google safe browsing check downloads
++  //{ id: "browser.safebrowsing.downloads.enabled", type: "bool" }, //Also already added
++  { id: "librewolf.jit.enabled-by-default", type: "bool" },
+ ]);
+ 
+ if (SECURITY_PRIVACY_STATUS_CARD_ENABLED) {
+@@ -539,6 +566,59 @@ if (SECURITY_PRIVACY_STATUS_CARD_ENABLED) {
    ]);
  }
  
-+if (Services.prefs.getBoolPref("browser.settings-redesign.enabled", false)) {
-+  Preferences.addAll([
-+      // IPv6
-+      { id: "network.dns.disableIPv6", type: "bool" },
-+      // Firefox Accounts
-+      { id: "identity.fxaccounts.enabled", type: "bool" },
-+      // WebGL
-+      //{ id: "librewolf.webgl.prompt", type: "bool" }, // Already added (see lw-permissions.patch)
-+      { id: "librewolf.webgl.prompt.hide", type: "bool" },
-+      // Automatically Update Extensions
-+      { id: "extensions.update.enabled", type: "bool" },
-+      { id: "extensions.update.autoUpdateDefault", type: "bool" },
-+      // XOrigin referrers
-+      { id: "network.http.referer.XOriginPolicy", type: "int" },
-+      // Harden
-+      { id: "privacy.resistFingerprinting.letterboxing", type: "bool" },
-+      // Google Safe Browsing
-+      //{ id: "browser.safebrowsing.malware.enabled", type: "bool" }, // Already loaded
-+      //{ id: "browser.safebrowsing.phishing.enabled", type: "bool" },
-+      { id: "browser.safebrowsing.blockedURIs.enabled", type: "bool" },
-+      { id: "browser.safebrowsing.provider.google4.gethashURL", type: "string" },
-+      { id: "browser.safebrowsing.provider.google4.updateURL", type: "string" },
-+      { id: "browser.safebrowsing.provider.google.gethashURL", type: "string" },
-+      { id: "browser.safebrowsing.provider.google.updateURL", type: "string" },
-+      /**** Prefs that require changing a lockPref ****/
-+      // Google safe browsing check downloads
-+      //{ id: "browser.safebrowsing.downloads.enabled", type: "bool" }, //Also already added
-+      { id: "librewolf.jit.enabled-by-default", type: "bool" },
-+  ]);
-+
-+  Preferences.addSetting({
-+    id: "librewolfExtensionUpdateEnabled",
-+    pref: "extensions.update.enabled",
-+  });
-+  Preferences.addSetting({
-+    id: "librewolfExtensionAutoUpdateEnabled",
-+    pref: "extensions.update.autoUpdateDefault",
-+  });
-+  Preferences.addSetting({
-+    id: "librewolfExtensionUpdate",
-+    deps: ["librewolfExtensionUpdateEnabled","librewolfExtensionAutoUpdateEnabled"],
-+    get: (_, deps) => deps.librewolfExtensionUpdateEnabled.value && deps.librewolfExtensionAutoUpdateEnabled.value,
-+    set: (value, deps) => {
-+        deps.librewolfExtensionUpdateEnabled.value = value;
-+        deps.librewolfExtensionAutoUpdateEnabled.value = value;
-+    },
-+  });
-+  Preferences.addSetting({
++Preferences.addSetting({
++  id: "librewolfExtensionUpdateEnabled",
++  pref: "extensions.update.enabled",
++});
++Preferences.addSetting({
++  id: "librewolfExtensionAutoUpdateEnabled",
++  pref: "extensions.update.autoUpdateDefault",
++});
++Preferences.addSetting({
++  id: "librewolfExtensionUpdate",
++  deps: ["librewolfExtensionUpdateEnabled","librewolfExtensionAutoUpdateEnabled"],
++  get: (_, deps) => deps.librewolfExtensionUpdateEnabled.value && deps.librewolfExtensionAutoUpdateEnabled.value,
++  set: (value, deps) => {
++      deps.librewolfExtensionUpdateEnabled.value = value;
++      deps.librewolfExtensionAutoUpdateEnabled.value = value;
++  },
++});
++Preferences.addSetting({
 +  id: "librewolfIPv6",
 +  pref: "network.dns.disableIPv6",
 +  get: (value) => value.value = !value,
 +  set: (value) => value.value = !value,
 +});
 +
-+  Preferences.addSetting({
-+    id: "librewolfCrossOrigin",
-+    pref: "network.http.referer.XOriginPolicy",
-+    get: (value) => {
-+      if (value == 2) {
-+        return true;
-+      } else {
-+        return false;
-+      }
-+    },
-+    set: (value) => value ? 2 : 0,
-+  });
++Preferences.addSetting({
++  id: "librewolfCrossOrigin",
++  pref: "network.http.referer.XOriginPolicy",
++  get: (value) => {
++    if (value == 2) {
++      return true;
++    } else {
++      return false;
++    }
++  },
++  set: (value) => value ? 2 : 0,
++});
 +
-+  Preferences.addSetting({
-+    id: "librewolfRFP",
-+    pref: "privacy.resistFingerprinting",
-+  });
-+  Preferences.addSetting({
-+    id: "librewolfLetterboxing",
-+    pref: "privacy.resistFingerprinting.letterboxing",
-+  });
++Preferences.addSetting({
++  id: "librewolfRFP",
++  pref: "privacy.resistFingerprinting",
++});
++Preferences.addSetting({
++  id: "librewolfLetterboxing",
++  pref: "privacy.resistFingerprinting.letterboxing",
++});
 +
-+  Preferences.addSetting({
-+    id: "librewolfJIT",
-+    pref: "librewolf.jit.enabled-by-default",
-+    get: (value) => value.value = !value,
-+    set: (value) => value.value = !value,
-+  });
-+}
++Preferences.addSetting({
++  id: "librewolfJIT",
++  pref: "librewolf.jit.enabled-by-default",
++  get: (value) => value.value = !value,
++  set: (value) => value.value = !value,
++});
 +
  SettingGroupManager.registerGroups({
    httpsOnly: {
      l10nId: "httpsonly-group",
-@@ -618,38 +702,6 @@ SettingGroupManager.registerGroups({
+@@ -615,38 +695,6 @@ SettingGroupManager.registerGroups({
        },
      ],
    },
@@ -353,7 +392,7 @@ index 05e461f103..50127d46cb 100644
    nonTechnicalPrivacy: {
      l10nId: "non-technical-privacy-group",
      headingLevel: 2,
-@@ -699,39 +751,44 @@ SettingGroupManager.registerGroups({
+@@ -696,39 +744,44 @@ SettingGroupManager.registerGroups({
            role: "status",
          },
        },
@@ -425,7 +464,7 @@ index 05e461f103..50127d46cb 100644
        },
      ],
    },
-@@ -875,10 +932,6 @@ SettingGroupManager.registerGroups({
+@@ -872,10 +925,6 @@ SettingGroupManager.registerGroups({
            },
          ],
        },
@@ -436,7 +475,7 @@ index 05e461f103..50127d46cb 100644
      ],
    },
    networkProxy: {
-@@ -1015,13 +1068,10 @@ SettingGroupManager.registerGroups({
+@@ -1040,13 +1089,10 @@ SettingGroupManager.registerGroups({
      ],
    },
    historyAdvanced: {
@@ -452,7 +491,7 @@ index 05e461f103..50127d46cb 100644
        {
          id: "rememberHistory",
          l10nId: "history-remember-browser-option",
-@@ -1221,19 +1271,15 @@ SettingGroupManager.registerGroups({
+@@ -1246,19 +1292,15 @@ SettingGroupManager.registerGroups({
    etpAdvanced: {
      inProgress: true,
      headingLevel: 2,
@@ -474,7 +513,7 @@ index 05e461f103..50127d46cb 100644
            {
              id: "etpLevelStrict",
              subcategory: "etp-strict-control",
-@@ -1255,20 +1301,6 @@ SettingGroupManager.registerGroups({
+@@ -1280,20 +1322,6 @@ SettingGroupManager.registerGroups({
                },
              ],
            },
@@ -495,7 +534,7 @@ index 05e461f103..50127d46cb 100644
          ],
        },
        {
-@@ -1284,12 +1316,6 @@ SettingGroupManager.registerGroups({
+@@ -1309,12 +1337,6 @@ SettingGroupManager.registerGroups({
            },
          ],
        },
@@ -509,57 +548,64 @@ index 05e461f103..50127d46cb 100644
          id: "etpLevelWarning",
          control: "moz-promo",
 diff --git a/browser/components/preferences/config/tabs-browsing.mjs b/browser/components/preferences/config/tabs-browsing.mjs
-index 4a67a89208..17b6462e34 100644
+index 14e70a6166..d93ea12c04 100644
 --- a/browser/components/preferences/config/tabs-browsing.mjs
 +++ b/browser/components/preferences/config/tabs-browsing.mjs
-@@ -132,7 +132,46 @@ if (srdEnabled) {
-        document; when set to false, no search action happens */
-     { id: "accessibility.browsewithcaret", type: "bool" },
-     { id: "accessibility.typeaheadfind", type: "bool" },
-+    // Clipboard autocopy/paste
-+    { id: "clipboard.autocopy", type: "bool" },
-+    { id: "middlemouse.paste", type: "bool" },
+@@ -109,6 +109,15 @@ Preferences.addAll([
+ 
+   // Browser layout
+   { id: "sidebar.verticalTabs", type: "bool" },
 +
-+    // DRM/h264
-+    { id: "media.gmp-manager.updateEnabled", type: "bool" },
-+    { id: "media.gmp-gmpopenh264.enabled", type: "bool" },
-+    { id: "media.gmp-widevinecdm.enabled", type: "bool" },
++  // Clipboard autocopy/paste
++  { id: "clipboard.autocopy", type: "bool" },
++  { id: "middlemouse.paste", type: "bool" },
++
++  // DRM/h264
++  { id: "media.gmp-manager.updateEnabled", type: "bool" },
++  { id: "media.gmp-gmpopenh264.enabled", type: "bool" },
++  { id: "media.gmp-widevinecdm.enabled", type: "bool" },
+ ]);
+ 
+ if (lazy.AppConstants.platform === "win") {
+@@ -135,6 +144,37 @@ if (srdEnabled) {
    ]);
-+
-+  Preferences.addSetting({
-+    id: "librewolfAutocopy",
-+    pref: "clipboard.autocopy",
-+  });
-+  Preferences.addSetting({
-+    id: "librewolfPaste",
-+    pref: "middlemouse.paste",
-+  });
-+  Preferences.addSetting({
-+    id: "librewolfMiddleClick",
-+    deps: ["librewolfAutocopy", "librewolfPaste"],
-+    get: (_, deps) => deps.librewolfAutocopy.value && deps.librewolfPaste.value,
-+    set: (value, deps) => {
-+      deps.librewolfAutocopy.value = value;
-+      deps.librewolfPaste.value = value;
-+    },
-+  });
-+
-+  Preferences.addSetting({
-+    id: "librewolfGMPManager",
-+    pref: "media.gmp-manager.updateEnabled",
-+  });
-+  Preferences.addSetting({
-+    id: "librewolfGMPh264Enabled",
-+    pref: "media.gmp-gmpopenh264.enabled",
-+  });
-+  Preferences.addSetting({
-+    id: "librewolfGMPWidevineEnabled",
-+    pref: "media.gmp-widevinecdm.enabled",
-+  });
  }
  
++Preferences.addSetting({
++  id: "librewolfAutocopy",
++  pref: "clipboard.autocopy",
++});
++Preferences.addSetting({
++  id: "librewolfPaste",
++  pref: "middlemouse.paste",
++});
++Preferences.addSetting({
++  id: "librewolfMiddleClick",
++  deps: ["librewolfAutocopy", "librewolfPaste"],
++  get: (_, deps) => deps.librewolfAutocopy.value && deps.librewolfPaste.value,
++  set: (value, deps) => {
++    deps.librewolfAutocopy.value = value;
++    deps.librewolfPaste.value = value;
++  },
++});
++
++Preferences.addSetting({
++  id: "librewolfGMPManager",
++  pref: "media.gmp-manager.updateEnabled",
++});
++Preferences.addSetting({
++  id: "librewolfGMPh264Enabled",
++  pref: "media.gmp-gmpopenh264.enabled",
++});
++Preferences.addSetting({
++  id: "librewolfGMPWidevineEnabled",
++  pref: "media.gmp-widevinecdm.enabled",
++});
++
  // Tabs settings
-@@ -593,6 +632,7 @@ Preferences.addSetting({
+ 
+ // "Opening" tabs settings
+@@ -595,6 +635,7 @@ Preferences.addSetting({
  Preferences.addSetting({
    id: "playDRMContent",
    pref: "media.eme.enabled",
@@ -567,7 +613,7 @@ index 4a67a89208..17b6462e34 100644
    visible: () => {
      if (!Services.prefs.getBoolPref("browser.eme.ui.enabled", false)) {
        return false;
-@@ -606,6 +646,26 @@ Preferences.addSetting({
+@@ -608,6 +649,26 @@ Preferences.addSetting({
      }
      return true;
    },
@@ -594,7 +640,24 @@ index 4a67a89208..17b6462e34 100644
  });
  
  // Performance settings
-@@ -835,6 +895,16 @@ SettingGroupManager.registerGroups({
+@@ -645,16 +706,6 @@ Preferences.addSetting({
+   },
+ });
+ 
+-// Recommendations settings
+-Preferences.addSetting({
+-  id: "cfrRecommendations",
+-  pref: "browser.newtabpage.activity-stream.asrouter.userprefs.cfr.addons",
+-});
+-Preferences.addSetting({
+-  id: "cfrRecommendations-features",
+-  pref: "browser.newtabpage.activity-stream.asrouter.userprefs.cfr.features",
+-});
+-
+ // Browser layout settings
+ Preferences.addSetting({
+   id: "browserLayoutRadioGroup",
+@@ -847,6 +898,16 @@ SettingGroupManager.registerGroups({
        },
      ],
    },
@@ -611,7 +674,7 @@ index 4a67a89208..17b6462e34 100644
    media: {
      l10nId: "settings-media-group",
      headingLevel: 2,
-@@ -857,6 +927,11 @@ SettingGroupManager.registerGroups({
+@@ -869,6 +930,11 @@ SettingGroupManager.registerGroups({
          l10nId: "play-drm-content",
          supportPage: "drm-content",
        },
@@ -623,11 +686,56 @@ index 4a67a89208..17b6462e34 100644
      ],
    },
    performance: {
+@@ -887,25 +953,6 @@ SettingGroupManager.registerGroups({
+       },
+     ],
+   },
+-  recommendations: {
+-    l10nId: "recommendations-group",
+-    headingLevel: 2,
+-    iconSrc: "chrome://browser/skin/lightning-bolt.svg",
+-    items: [
+-      {
+-        id: "cfrRecommendations",
+-        l10nId: "browsing-cfr-recommendations",
+-        supportPage: "extensionrecommendations",
+-        subcategory: "cfraddons",
+-      },
+-      {
+-        id: "cfrRecommendations-features",
+-        l10nId: "browsing-cfr-features",
+-        supportPage: "extensionrecommendations",
+-        subcategory: "cfrfeatures",
+-      },
+-    ],
+-  },
+   // Bug 2028609: the following sections are needed to ensure settings keep
+   // working in legacy views, and can be removed when the pref is flipped
+   drm: {
+@@ -937,18 +984,6 @@ SettingGroupManager.registerGroups({
+           },
+         ],
+       },
+-      {
+-        id: "cfrRecommendations",
+-        l10nId: "browsing-cfr-recommendations",
+-        supportPage: "extensionrecommendations",
+-        subcategory: "cfraddons",
+-      },
+-      {
+-        id: "cfrRecommendations-features",
+-        l10nId: "browsing-cfr-features",
+-        supportPage: "extensionrecommendations",
+-        subcategory: "cfrfeatures",
+-      },
+       {
+         id: "linkPreviewEnabled",
+         l10nId: "link-preview-settings-enable",
 diff --git a/browser/components/preferences/preferences.js b/browser/components/preferences/preferences.js
-index a3d3ef1c87..3501b07cd2 100644
+index df1663c5a7..aaa262990f 100644
 --- a/browser/components/preferences/preferences.js
 +++ b/browser/components/preferences/preferences.js
-@@ -311,7 +311,6 @@ const CONFIG_PANES = Object.freeze({
+@@ -310,7 +310,6 @@ const CONFIG_PANES = Object.freeze({
        "httpsOnly",
        "networkProxy",
        "privacyPanel",
@@ -635,7 +743,7 @@ index a3d3ef1c87..3501b07cd2 100644
        "certificates",
      ],
      replaces: "privacy",
-@@ -446,13 +445,12 @@ const CONFIG_PANES = Object.freeze({
+@@ -445,13 +444,12 @@ const CONFIG_PANES = Object.freeze({
      l10nId: "pane-privacy-section",
      iconSrc: "chrome://browser/skin/preferences/category-privacy-security.svg",
      groupIds: [
@@ -652,7 +760,7 @@ index a3d3ef1c87..3501b07cd2 100644
        "dnsOverHttps",
        "connectionLink",
      ],
-@@ -476,7 +474,6 @@ const CONFIG_PANES = Object.freeze({
+@@ -475,7 +473,6 @@ const CONFIG_PANES = Object.freeze({
      l10nId: "account-sync-section",
      iconSrc: "chrome://browser/skin/fxa/avatar-empty.svg",
      groupIds: [
@@ -660,7 +768,7 @@ index a3d3ef1c87..3501b07cd2 100644
        "accountDisabled",
        "account",
        "sync",
-@@ -502,6 +499,7 @@ const CONFIG_PANES = Object.freeze({
+@@ -501,10 +498,10 @@ const CONFIG_PANES = Object.freeze({
        "browserLayout",
        "tabs",
        "pageNavigation",
@@ -668,47 +776,20 @@ index a3d3ef1c87..3501b07cd2 100644
        "keyboardShortcuts",
        "media",
        "performance",
-@@ -591,6 +589,9 @@ function init_all() {
-     register_module("paneGeneral", gMainPane);
-     document.getElementById("category-general").hidden = false;
-     document.getElementById("nav-separator").hidden = true;
-+    register_module("paneLibrewolf", gLibrewolfPane);
-+  } else {
-+    document.getElementById("category-librewolf").hidden = true;
-   }
-   register_module("paneSearch", gSearchPane);
-   register_module("panePrivacy", gPrivacyPane);
-@@ -679,6 +680,12 @@ function init_all() {
-     gSearchResultsPane.searchInput.focus();
+-      "recommendations",
+     ],
+     iconSrc: "chrome://global/skin/icons/cursor-arrow.svg",
+     module: "chrome://browser/content/preferences/config/tabs-browsing.mjs",
+@@ -670,7 +667,6 @@ function init_all() {
+     gotoPref(event.target.view);
    });
  
-+  document.getElementById("toggleButton").addEventListener("click", async () => {
-+    let currentValue = Services.prefs.getBoolPref("browser.settings-redesign.enabled");
-+    Services.prefs.setBoolPref("browser.settings-redesign.enabled", !currentValue);
-+    document.location.reload();
-+  });
-+
-   gotoPref().then(() => {
-     document.getElementById("addonsButton").addEventListener("click", e => {
-       e.preventDefault();
-diff --git a/browser/components/preferences/preferences.xhtml b/browser/components/preferences/preferences.xhtml
-index e99a68e127..fabdd88201 100644
---- a/browser/components/preferences/preferences.xhtml
-+++ b/browser/components/preferences/preferences.xhtml
-@@ -222,6 +222,11 @@
-         iconsrc="chrome://global/skin/icons/help.svg"
-         data-l10n-id="help-button-label2">
-       </html:moz-page-nav-button>
-+      <html:moz-page-nav-button id="toggleButton"
-+        slot="secondary-nav"
-+        iconsrc="chrome://global/skin/icons/swap-horizontal-20.svg"
-+        data-l10n-id="librewolf-swap-settings">
-+      </html:moz-page-nav-button>
-     </html:moz-page-nav>
+-  maybeDisplayPoliciesNotice();
+   maybeDisplayTLSKeyLoggingNotice();
  
-     <keyset>
+   window.addEventListener("hashchange", onHashChange);
 diff --git a/browser/components/preferences/privacy.inc.xhtml b/browser/components/preferences/privacy.inc.xhtml
-index 052afa00e0..8645ebf73b 100644
+index 78e2e934cf..7148155afc 100644
 --- a/browser/components/preferences/privacy.inc.xhtml
 +++ b/browser/components/preferences/privacy.inc.xhtml
 @@ -15,9 +15,6 @@
@@ -722,7 +803,7 @@ index 052afa00e0..8645ebf73b 100644
  <html:setting-group groupid="etpStatus" id="etpStatusCard" data-category="panePrivacy" data-subcategory="etpStatus" hidden="true" data-srd-migrated=""></html:setting-group>
  
 diff --git a/browser/components/preferences/privacy.js b/browser/components/preferences/privacy.js
-index fd4bf9cb2d..c371d4a858 100644
+index 885d4e14e1..8a35e5fdd9 100644
 --- a/browser/components/preferences/privacy.js
 +++ b/browser/components/preferences/privacy.js
 @@ -615,8 +615,6 @@ var gPrivacyPane = {
@@ -732,8 +813,8 @@ index fd4bf9cb2d..c371d4a858 100644
 -    initSettingGroup("securityPrivacyStatus");
 -    initSettingGroup("securityPrivacyWarnings");
      initSettingGroup("httpsOnly");
+     initSettingGroup("browsingProtection");
      initSettingGroup("cookiesAndSiteData");
-     initSettingGroup("cookiesAndSiteData2");
 diff --git a/browser/extensions/newtab/lib/AboutPreferences.sys.mjs b/browser/extensions/newtab/lib/AboutPreferences.sys.mjs
 index 8ef7c283dd..268849d229 100644
 --- a/browser/extensions/newtab/lib/AboutPreferences.sys.mjs
@@ -811,10 +892,10 @@ index 8ef7c283dd..268849d229 100644
      };
    }
 diff --git a/browser/themes/shared/jar.inc.mn b/browser/themes/shared/jar.inc.mn
-index 22d55f9078..f3c1053ec0 100644
+index 2ee4fc2ce2..cfc38e0315 100644
 --- a/browser/themes/shared/jar.inc.mn
 +++ b/browser/themes/shared/jar.inc.mn
-@@ -305,7 +305,7 @@
+@@ -300,7 +300,7 @@
    skin/classic/browser/search-indicator-badge-add.svg          (../shared/search/search-indicator-badge-add.svg)
    skin/classic/browser/searchbar.css                           (../shared/search/searchbar.css)
  
@@ -920,4 +1001,3 @@ index 0000000000..7c552cc99c
 +       transform="matrix(0.23203125,0.40188991,-0.99392962,0.57384553,246.21921,73.888081)" />
 +  </g>
 +</svg>
-
