@@ -272,7 +272,7 @@ index 3e873df5b8..745eed61fa 100644
          id: "translationsManageButton",
          loadPane: "translations",
 diff --git a/browser/components/preferences/config/privacy.mjs b/browser/components/preferences/config/privacy.mjs
-index bdcbd11cd7..787fc35185 100644
+index bdcbd11cd7..c6bf940fb1 100644
 --- a/browser/components/preferences/config/privacy.mjs
 +++ b/browser/components/preferences/config/privacy.mjs
 @@ -482,6 +482,31 @@ Preferences.addAll([
@@ -307,7 +307,7 @@ index bdcbd11cd7..787fc35185 100644
  ]);
  
  if (SECURITY_PRIVACY_STATUS_CARD_ENABLED) {
-@@ -539,6 +564,59 @@ if (SECURITY_PRIVACY_STATUS_CARD_ENABLED) {
+@@ -539,6 +564,75 @@ if (SECURITY_PRIVACY_STATUS_CARD_ENABLED) {
    ]);
  }
  
@@ -331,21 +331,21 @@ index bdcbd11cd7..787fc35185 100644
 +Preferences.addSetting({
 +  id: "librewolfIPv6",
 +  pref: "network.dns.disableIPv6",
-+  get: (value) => value.value = !value,
-+  set: (value) => value.value = !value,
++  get: value => !value,
++  set: value => !value,
 +});
 +
 +Preferences.addSetting({
 +  id: "librewolfCrossOrigin",
 +  pref: "network.http.referer.XOriginPolicy",
-+  get: (value) => {
++  get: value => {
 +    if (value == 2) {
 +      return true;
 +    } else {
 +      return false;
 +    }
 +  },
-+  set: (value) => value ? 2 : 0,
++  set: value => value ? 2 : 0,
 +});
 +
 +Preferences.addSetting({
@@ -358,16 +358,32 @@ index bdcbd11cd7..787fc35185 100644
 +});
 +
 +Preferences.addSetting({
++  id: "librewolfWebGLPrompt",
++  pref: "librewolf.webgl.prompt",
++  get: value => !value,
++  set: value => !value,
++});
++Preferences.addSetting({
++  id: "librewolfWebGLPromptHide",
++  pref: "librewolf.webgl.prompt.hide",
++  deps: ["librewolfWebGLPrompt"],
++  disabled: ({librewolfWebGLPrompt}) => {
++    return librewolfWebGLPrompt.value;
++  },
++});
++
++
++Preferences.addSetting({
 +  id: "librewolfJIT",
 +  pref: "librewolf.jit.enabled-by-default",
-+  get: (value) => value.value = !value,
-+  set: (value) => value.value = !value,
++  get: value => !value,
++  set: value => !value,
 +});
 +
  SettingGroupManager.registerGroups({
    httpsOnly: {
      l10nId: "httpsonly-group",
-@@ -615,38 +693,6 @@ SettingGroupManager.registerGroups({
+@@ -615,38 +709,6 @@ SettingGroupManager.registerGroups({
        },
      ],
    },
@@ -406,7 +422,7 @@ index bdcbd11cd7..787fc35185 100644
    nonTechnicalPrivacy: {
      l10nId: "non-technical-privacy-group",
      headingLevel: 2,
-@@ -696,39 +742,44 @@ SettingGroupManager.registerGroups({
+@@ -696,39 +758,44 @@ SettingGroupManager.registerGroups({
            role: "status",
          },
        },
@@ -478,7 +494,7 @@ index bdcbd11cd7..787fc35185 100644
        },
      ],
    },
-@@ -872,10 +923,6 @@ SettingGroupManager.registerGroups({
+@@ -872,10 +939,6 @@ SettingGroupManager.registerGroups({
            },
          ],
        },
@@ -489,7 +505,7 @@ index bdcbd11cd7..787fc35185 100644
      ],
    },
    networkProxy: {
-@@ -1040,13 +1087,10 @@ SettingGroupManager.registerGroups({
+@@ -1040,13 +1103,10 @@ SettingGroupManager.registerGroups({
      ],
    },
    historyAdvanced: {
@@ -505,7 +521,7 @@ index bdcbd11cd7..787fc35185 100644
        {
          id: "rememberHistory",
          l10nId: "history-remember-browser-option",
-@@ -1246,19 +1290,15 @@ SettingGroupManager.registerGroups({
+@@ -1246,19 +1306,15 @@ SettingGroupManager.registerGroups({
    etpAdvanced: {
      inProgress: true,
      headingLevel: 2,
@@ -527,7 +543,7 @@ index bdcbd11cd7..787fc35185 100644
            {
              id: "etpLevelStrict",
              subcategory: "etp-strict-control",
-@@ -1280,20 +1320,6 @@ SettingGroupManager.registerGroups({
+@@ -1280,20 +1336,6 @@ SettingGroupManager.registerGroups({
                },
              ],
            },
@@ -548,7 +564,7 @@ index bdcbd11cd7..787fc35185 100644
          ],
        },
        {
-@@ -1309,12 +1335,6 @@ SettingGroupManager.registerGroups({
+@@ -1309,12 +1351,6 @@ SettingGroupManager.registerGroups({
            },
          ],
        },
@@ -905,6 +921,19 @@ index 8ef7c283dd..268849d229 100644
        ],
      };
    }
+diff --git a/browser/locales/en-US/browser/preferences/preferences.ftl b/browser/locales/en-US/browser/preferences/preferences.ftl
+index c89736e40d..a310b8d0f9 100644
+--- a/browser/locales/en-US/browser/preferences/preferences.ftl
++++ b/browser/locales/en-US/browser/preferences/preferences.ftl
+@@ -1938,8 +1938,6 @@ sitedata-cookies-exceptions3 =
+ 
+ content-blocking-enhanced-tracking-protection = Enhanced Tracking Protection
+ 
+-content-blocking-section-top-level-description = Trackers follow you around online to collect information about your browsing habits and interests. { -brand-short-name } blocks many of these trackers and other malicious scripts.
+-
+ content-blocking-learn-more = Learn more
+ 
+ content-blocking-fpi-incompatibility-warning = You are using First Party Isolation (FPI), which overrides some of { -brand-short-name }’s cookie settings.
 diff --git a/browser/themes/shared/jar.inc.mn b/browser/themes/shared/jar.inc.mn
 index 2ee4fc2ce2..cfc38e0315 100644
 --- a/browser/themes/shared/jar.inc.mn
