@@ -46,7 +46,6 @@ patches/ui-patches/remove-branding.patch
 patches/ui-patches/settings-redesign.patch
 patches/ui-patches/trustpanel.patch
 patches/ui-patches/wallpapers.patch
-patches/ui-patches/website-appearance-ui-rfp.patch
 patches/remote-debugging-package-name.patch
 patches/remove-language-packs.patch
 patches/remove-openai.patch
