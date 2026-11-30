@@ -43,7 +43,6 @@ patches/ui-patches/lw-logo-devtools.patch
 patches/ui-patches/newtab-wordmark-css.patch
 patches/ui-patches/pref-naming.patch
 patches/ui-patches/remove-branding.patch
-patches/ui-patches/remove-organization-policy-banner.patch
 patches/ui-patches/settings-redesign.patch
 patches/ui-patches/trustpanel.patch
 patches/ui-patches/wallpapers.patch
