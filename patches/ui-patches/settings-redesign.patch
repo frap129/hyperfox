@@ -45,10 +45,18 @@ index c28905c8da..307eb950a2 100644
        },
      ],
 diff --git a/browser/components/preferences/config/account-sync.mjs b/browser/components/preferences/config/account-sync.mjs
-index ba733ba019..dfa034e950 100644
+index ba733ba019..7352324f77 100644
 --- a/browser/components/preferences/config/account-sync.mjs
 +++ b/browser/components/preferences/config/account-sync.mjs
-@@ -840,12 +840,27 @@ let perDeviceSyncEnabled = Services.prefs.getBoolPref(
+@@ -47,6 +47,7 @@ Preferences.addAll([
+   { id: "services.sync.engine.creditcards", type: "bool" },
+   { id: "services.sync.engine.addons", type: "bool" },
+   { id: "services.sync.engine.prefs", type: "bool" },
++  { id: "identity.fxaccounts.enabled", type: "bool" },
+ ]);
+ 
+ /**
+@@ -840,12 +841,27 @@ let perDeviceSyncEnabled = Services.prefs.getBoolPref(
    false
  );
  
@@ -81,7 +89,7 @@ index ba733ba019..dfa034e950 100644
    accountDisabled: {
      inProgress: true,
      hidden: accountsEnabled,
-@@ -858,6 +873,10 @@ SettingGroupManager.registerGroups({
+@@ -858,6 +874,10 @@ SettingGroupManager.registerGroups({
          supportPage: "managed-browser-firefox",
          headingLevel: 2,
        },
@@ -92,7 +100,7 @@ index ba733ba019..dfa034e950 100644
      ],
    },
    account: {
-@@ -956,6 +975,10 @@ SettingGroupManager.registerGroups({
+@@ -956,6 +976,10 @@ SettingGroupManager.registerGroups({
            },
          ],
        },
@@ -218,10 +226,18 @@ index b79df14173..01495040cc 100644
  
    const items = includeIsDefaultPane
 diff --git a/browser/components/preferences/config/languages.mjs b/browser/components/preferences/config/languages.mjs
-index 3e873df5b8..6ba40f7087 100644
+index 3e873df5b8..745eed61fa 100644
 --- a/browser/components/preferences/config/languages.mjs
 +++ b/browser/components/preferences/config/languages.mjs
-@@ -830,12 +830,21 @@ Preferences.addSetting(
+@@ -20,6 +20,7 @@ Preferences.addAll([
+   { id: "privacy.spoof_english", type: "int" },
+   { id: "layout.spellcheckDefault", type: "int" },
+   { id: "browser.translations.automaticallyPopup", type: "bool" },
++  { id: "browser.translations.enable", type: "bool" },
+ ]);
+ 
+ /**
+@@ -830,12 +831,21 @@ Preferences.addSetting(
  
  Preferences.addSetting({
    id: "offerTranslations",
@@ -244,7 +260,7 @@ index 3e873df5b8..6ba40f7087 100644
  Preferences.addSetting({
    id: "checkSpelling",
    pref: "layout.spellcheckDefault",
-@@ -962,6 +971,10 @@ SettingGroupManager.registerGroups({
+@@ -962,6 +972,10 @@ SettingGroupManager.registerGroups({
          id: "offerTranslations",
          l10nId: "settings-translations-offer-to-translate-label",
        },
@@ -256,18 +272,16 @@ index 3e873df5b8..6ba40f7087 100644
          id: "translationsManageButton",
          loadPane: "translations",
 diff --git a/browser/components/preferences/config/privacy.mjs b/browser/components/preferences/config/privacy.mjs
-index bdcbd11cd7..02aa6b98b7 100644
+index bdcbd11cd7..787fc35185 100644
 --- a/browser/components/preferences/config/privacy.mjs
 +++ b/browser/components/preferences/config/privacy.mjs
-@@ -482,6 +482,33 @@ Preferences.addAll([
+@@ -482,6 +482,31 @@ Preferences.addAll([
  
    // Privacy segmentation section
    { id: "browser.dataFeatureRecommendations.enabled", type: "bool" },
 +
 +  // IPv6
 +  { id: "network.dns.disableIPv6", type: "bool" },
-+  // Firefox Accounts
-+  { id: "identity.fxaccounts.enabled", type: "bool" },
 +  // WebGL
 +  //{ id: "librewolf.webgl.prompt", type: "bool" }, // Already added (see lw-permissions.patch)
 +  { id: "librewolf.webgl.prompt.hide", type: "bool" },
@@ -281,11 +295,11 @@ index bdcbd11cd7..02aa6b98b7 100644
 +  // Google Safe Browsing
 +  //{ id: "browser.safebrowsing.malware.enabled", type: "bool" }, // Already loaded
 +  //{ id: "browser.safebrowsing.phishing.enabled", type: "bool" },
-+  { id: "browser.safebrowsing.blockedURIs.enabled", type: "bool" },
-+  { id: "browser.safebrowsing.provider.google4.gethashURL", type: "string" },
-+  { id: "browser.safebrowsing.provider.google4.updateURL", type: "string" },
-+  { id: "browser.safebrowsing.provider.google.gethashURL", type: "string" },
-+  { id: "browser.safebrowsing.provider.google.updateURL", type: "string" },
++  //{ id: "browser.safebrowsing.blockedURIs.enabled", type: "bool" },
++  //{ id: "browser.safebrowsing.provider.google4.gethashURL", type: "string" },
++  //{ id: "browser.safebrowsing.provider.google4.updateURL", type: "string" },
++  //{ id: "browser.safebrowsing.provider.google.gethashURL", type: "string" },
++  //{ id: "browser.safebrowsing.provider.google.updateURL", type: "string" },
 +  /**** Prefs that require changing a lockPref ****/
 +  // Google safe browsing check downloads
 +  //{ id: "browser.safebrowsing.downloads.enabled", type: "bool" }, //Also already added
@@ -293,7 +307,7 @@ index bdcbd11cd7..02aa6b98b7 100644
  ]);
  
  if (SECURITY_PRIVACY_STATUS_CARD_ENABLED) {
-@@ -539,6 +566,59 @@ if (SECURITY_PRIVACY_STATUS_CARD_ENABLED) {
+@@ -539,6 +564,59 @@ if (SECURITY_PRIVACY_STATUS_CARD_ENABLED) {
    ]);
  }
  
@@ -353,7 +367,7 @@ index bdcbd11cd7..02aa6b98b7 100644
  SettingGroupManager.registerGroups({
    httpsOnly: {
      l10nId: "httpsonly-group",
-@@ -615,38 +695,6 @@ SettingGroupManager.registerGroups({
+@@ -615,38 +693,6 @@ SettingGroupManager.registerGroups({
        },
      ],
    },
@@ -392,7 +406,7 @@ index bdcbd11cd7..02aa6b98b7 100644
    nonTechnicalPrivacy: {
      l10nId: "non-technical-privacy-group",
      headingLevel: 2,
-@@ -696,39 +744,44 @@ SettingGroupManager.registerGroups({
+@@ -696,39 +742,44 @@ SettingGroupManager.registerGroups({
            role: "status",
          },
        },
@@ -464,7 +478,7 @@ index bdcbd11cd7..02aa6b98b7 100644
        },
      ],
    },
-@@ -872,10 +925,6 @@ SettingGroupManager.registerGroups({
+@@ -872,10 +923,6 @@ SettingGroupManager.registerGroups({
            },
          ],
        },
@@ -475,7 +489,7 @@ index bdcbd11cd7..02aa6b98b7 100644
      ],
    },
    networkProxy: {
-@@ -1040,13 +1089,10 @@ SettingGroupManager.registerGroups({
+@@ -1040,13 +1087,10 @@ SettingGroupManager.registerGroups({
      ],
    },
    historyAdvanced: {
@@ -491,7 +505,7 @@ index bdcbd11cd7..02aa6b98b7 100644
        {
          id: "rememberHistory",
          l10nId: "history-remember-browser-option",
-@@ -1246,19 +1292,15 @@ SettingGroupManager.registerGroups({
+@@ -1246,19 +1290,15 @@ SettingGroupManager.registerGroups({
    etpAdvanced: {
      inProgress: true,
      headingLevel: 2,
@@ -513,7 +527,7 @@ index bdcbd11cd7..02aa6b98b7 100644
            {
              id: "etpLevelStrict",
              subcategory: "etp-strict-control",
-@@ -1280,20 +1322,6 @@ SettingGroupManager.registerGroups({
+@@ -1280,20 +1320,6 @@ SettingGroupManager.registerGroups({
                },
              ],
            },
@@ -534,7 +548,7 @@ index bdcbd11cd7..02aa6b98b7 100644
          ],
        },
        {
-@@ -1309,12 +1337,6 @@ SettingGroupManager.registerGroups({
+@@ -1309,12 +1335,6 @@ SettingGroupManager.registerGroups({
            },
          ],
        },
