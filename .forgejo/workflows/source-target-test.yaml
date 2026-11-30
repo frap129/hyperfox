@@ -4,7 +4,6 @@ on:
   push:
     branches:
       - main
-      - beta
   workflow_dispatch:
     inputs:
       Target:
@@ -17,60 +16,12 @@ on:
           - linux
           - windows
           - macos
-      Version:
-        description: 'Firefox Version'
-        required: true
-        default: 'stable'
-        type: choice
-        options:
-          - latest
-          - beta
-          - rc
-          - stable
   pull_request:
     types:
       - opened
       - synchronize
 
 jobs:
-  detect-version:
-    if: ${{ !(forgejo.event_name == 'pull_request' && forgejo.head_ref == 'beta' && forgejo.base_ref == 'main') }}
-    runs-on: tiny
-    container:
-      image: librewolf.dev/librewolf/buildenv:dind
-    outputs:
-      ff_version: ${{ steps.detect.outputs.FF_VERSION }}
-      ff_channel: ${{ steps.detect.outputs.FF_CHANNEL }}
-      ff_build: ${{ steps.detect.outputs.FF_BUILD }}
-      ff_beta_suffix: ${{ steps.detect.outputs.FF_BETA_SUFFIX }}
-      ff_display: ${{ steps.detect.outputs.FF_DISPLAY }}
-    steps:
-      - name: Checkout Repository
-        uses: actions/checkout@v6
-        with:
-          persist-credentials: false
-
-      - name: Detect Firefox Version
-        id: detect
-        run: |
-          chmod +x ./scripts/detect-firefox-version.sh
-          ./scripts/detect-firefox-version.sh --channel "${{ (github.ref == 'refs/heads/beta' || github.base_ref == 'beta') && 'latest' || inputs.Version || 'stable' }}" >> $FORGEJO_OUTPUT
-
-          # Read outputs
-          while IFS='=' read -r key value; do
-            export "$key=$value"
-          done < $FORGEJO_OUTPUT
-
-          echo "========================================"
-          echo "Firefox Version:"
-          echo "========================================"
-          echo "Version:     $FF_VERSION"
-          echo "Channel:     $FF_CHANNEL"
-          echo "Build:       $FF_BUILD"
-          echo "Beta Suffix: $FF_BETA_SUFFIX"
-          echo "Display:     $FF_DISPLAY"
-          echo "========================================"
-
   test-linux:
     if: inputs.Target == 'all' || inputs.Target == 'linux' || inputs.Target == ''
     runs-on: epsilon
@@ -83,8 +34,14 @@ jobs:
           persist-credentials: false
 
       - name: Test Build
+        env:
+          IS_BETA: ${{ forgejo.ref_name == 'beta' && 'true' || 'false' }}
         run: |
-          make build TARGET=x86_64-pc-linux-gnu
+          if [ "$IS_BETA" = "true" ]; then
+            make build TARGET=x86_64-pc-linux-gnu FF_CHANNEL=candidates
+          else
+            make build TARGET=x86_64-pc-linux-gnu
+          fi
           make package
 
       - name: Upload artifacts
@@ -107,8 +64,14 @@ jobs:
           persist-credentials: false
 
       - name: Test Build
+        env:
+          IS_BETA: ${{ forgejo.ref_name == 'beta' && 'true' || 'false' }}
         run: |
-          make build TARGET=x86_64-pc-windows-msvc
+          if [ "$IS_BETA" = "true" ]; then
+            make build TARGET=x86_64-pc-windows-msvc FF_CHANNEL=candidates
+          else
+            make build TARGET=x86_64-pc-windows-msvc
+          fi
           make package
 
       - name: Upload artifacts
@@ -131,8 +94,14 @@ jobs:
           persist-credentials: false
 
       - name: Test Build
+        env:
+          IS_BETA: ${{ forgejo.ref_name == 'beta' && 'true' || 'false' }}
         run: |
-          make build TARGET=aarch64-apple-darwin
+          if [ "$IS_BETA" = "true" ]; then
+            make build TARGET=aarch64-apple-darwin FF_CHANNEL=candidates
+          else
+            make build TARGET=aarch64-apple-darwin
+          fi
           make package
 
       - name: Upload artifacts
