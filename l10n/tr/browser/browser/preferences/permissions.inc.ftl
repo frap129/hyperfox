@@ -13,3 +13,7 @@ permissions-site-canvas-window2 =
     .title = Ayarkar - Canvas çıkarma izni
     .style = { permissions-window2.style }
 permissions-site-canvas-desc = Aşağıdaki websiteleri canvas verisini çıkartmayı talep etti. Hangi sitelerin canvas verisi çıkartmasına izin vereceğinizi seçebilirsiniz. Ayrıca yeni canvas verisi çıkartma isteklerini engelleyebilirsiniz.
+permissions-site-jit-window2 =
+    .title = Ayarlar - JavaScript JIT İzinleri
+    .style = { permissions-window2.style }
+permissions-site-jit-desc = Aşağıdaki web sitelerinde JavaScript JIT izni etkinleştirilmiştir. JavaScript JIT’yi devre dışı bırakmak, belirli kod yürütme saldırılarına maruz kalma riskini azaltarak güvenliği artırabilir ancak web sitelerinin ve uygulamaların hızını düşürebilir. JIT devre dışı bırakıldığında WebAssembly çalışmayacaktır.
