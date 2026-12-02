@@ -4,10 +4,10 @@ Date: Tue, 7 May 2024 17:50:20 +0200
 Subject: [PATCH] BB 41930: Remove the UI to customize accept_languages.
 
 ----
- browser/components/preferences/main.inc.xhtml | 12 ++++++---
- browser/components/preferences/main.js        | 26 +++++++++++++++----
+ browser/components/preferences/main.inc.xhtml |  4 ++++
+ browser/components/preferences/main.js        | 18 ++++++++++++++++-
  .../resistfingerprinting/RFPHelper.sys.mjs    | 10 ++++---
- 3 files changed, 36 insertions(+), 12 deletions(-)
+ 3 files changed, 28 insertions(+), 4 deletions(-)
 
 diff --git a/browser/components/preferences/main.inc.xhtml b/browser/components/preferences/main.inc.xhtml
 index 5ded6de68d..43085fb2f6 100644
@@ -31,24 +31,6 @@ index 5ded6de68d..43085fb2f6 100644
    </hbox>
  
    <checkbox id="useSystemLocale" hidden="true"
-@@ -105,13 +109,13 @@
-        when getting ready for the settings redesign to fully ship. -->
-   <vbox id="translationsGroup" data-srd-groupid="translations" data-subcategory="translations">
-     <label><html:h2 data-l10n-id="translations-manage-header"/></label>
--    <checkbox id="translations-manage-enable" 
--          data-l10n-id="translations-manage-enable" 
-+    <checkbox id="translations-manage-enable"
-+          data-l10n-id="translations-manage-enable"
-           preference="browser.translations.enable"
-           data-subcategory="translations-enable" />
-     <vbox id="innerTranslationsGroup" hidden="true">
--    <checkbox id="translations-manage-autopopup" 
--              data-l10n-id="translations-manage-autopopup" 
-+    <checkbox id="translations-manage-autopopup"
-+              data-l10n-id="translations-manage-autopopup"
-               preference="browser.translations.automaticallyPopup" />
-     <hbox id="translations-manage-description" align="center">
-       <description flex="1" data-l10n-id="translations-manage-intro-2"/>
 diff --git a/browser/components/preferences/main.js b/browser/components/preferences/main.js
 index 8feb0ce923..32e635be8d 100644
 --- a/browser/components/preferences/main.js
@@ -78,32 +60,6 @@ index 8feb0ce923..32e635be8d 100644
  
      // Initilize Application section.
  
-@@ -859,7 +875,7 @@ var gMainPane = {
-     button.disabled = !preference.value;
-     return undefined;
-   },
--  
-+
-   readEnableTranslations(skipInit = false) {
-     const translationsEnabled = Preferences.get("browser.translations.enable").value;
-     document.getElementById("innerTranslationsGroup").hidden = !translationsEnabled;
-@@ -875,13 +891,13 @@ var gMainPane = {
-    */
-   async initTranslations() {
-     this.readEnableTranslations(true);
--    
-+
-     if (!Services.prefs.getBoolPref("browser.translations.enable")) {
-        return;
-     }
--    
-+
-     this._translationsInitialized = true;
--    
-+
-     /**
-      * Which phase a language download is in.
-      *
 diff --git a/toolkit/components/resistfingerprinting/RFPHelper.sys.mjs b/toolkit/components/resistfingerprinting/RFPHelper.sys.mjs
 index f82d7309e1..5ee259c25c 100644
 --- a/toolkit/components/resistfingerprinting/RFPHelper.sys.mjs
