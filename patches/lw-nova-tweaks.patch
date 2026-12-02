@@ -1,0 +1,185 @@
+diff --git a/browser/themes/shared/browser-shared.css b/browser/themes/shared/browser-shared.css
+index 8a055a2..0d48712 100644
+--- a/browser/themes/shared/browser-shared.css
++++ b/browser/themes/shared/browser-shared.css
+@@ -302,6 +302,59 @@ body {
+   }
+ }
+ 
++/* Nova tweaks
++* Credits and thanks to Eugene Andrienko for publishing the list of the CSS code
++* (https://eugene-andrienko.com/2026-10-23-rectangle-firefox.html),
++* under CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
++* The rounding values have been modified, therefore the content has been altered.
++*/
++@media -moz-pref("librewolf.nova.tweaks") {
++:root {
++    --button-border-radius: 7px !important;
++    --toolbarbutton-border-radius: 7px !important;
++    --urlbar-border-radius: 7px !important;
++    --card-border-radius: 7px !important;
++    --card-border-radius-compact: 7px !important;
++    --card-cover-image-border-radius: 7px !important;
++    --menuitem-border-radius: 7px !important;
++    --popup-border-radius: 7px !important; */
++    --panel-menuitem-border-radius: 7px !important;
++    --border-radius-xsmall: 7px !important;
++    --border-radius-small: 7px !important;
++    --border-radius-medium: 7px !important; */
++    --toolbarbutton-hover-background: 7px !important;
++    --toolbarbutton-active-background: 7px !important;
++    --tab-border-radius: 7px !important;
++    --border-radius-xlarge: 7px !important;
++    --input-search-border-radius: 7px !important;
++    --page-nav-button-border-radius: 7px !important;
++    --page-nav-button-border-radius-focused: 7px !important;
++    --panel-border-radius: 7px !important;
++    --panel-menuitem-border-radius: 7px !important;
++  }
++
++#urlbar {
++  --urlbar-inner-border-radius: 7px !important;
++  }
++
++:root {
++    --arrowpanel-border-radius: 7px !important;
++    --panel-border-radius: 7px !important;
++  }
++
++* menupopup, :is(menupopup, panel)[type=arrow] {
++     --arrowpanel-border-radius: 7px !important;
++     --panel-border-radius: 7px !important;
++     border-radius: 7px !important;
++  }
++
++.tab-background {
++	border-radius: var(--tab-border-radius) var(--tab-border-radius) 7px 7px !important;
++	margin-bottom: 3px !important;
++	margin-top: 3px !important;
++  }
++}
++
+ /* AI Window + Nova: the navbar shadow needs to fall over the chat for
+  * the top-edge blur, so keep the chat containers below the toolbox
+  * but not the sidebar so the shadow doesn't spill onto it. */
+diff --git a/toolkit/themes/shared/in-content/common-shared.css b/toolkit/themes/shared/in-content/common-shared.css
+index d09e371..c985cd4 100644
+--- a/toolkit/themes/shared/in-content/common-shared.css
++++ b/toolkit/themes/shared/in-content/common-shared.css
+@@ -8,6 +8,115 @@
+ @namespace html "http://www.w3.org/1999/xhtml";
+ @namespace xul "http://www.mozilla.org/keymaster/gatekeeper/there.is.only.xul";
+ 
++/* Nova tweaks
++* Credits and thanks to Eugene Andrienko for publishing the list of the CSS code
++* (https://eugene-andrienko.com/2026-10-23-rectangle-firefox.html),
++* under CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
++* The rounding values have been modified, therefore the content has been altered.
++*/
++@media -moz-pref("librewolf.nova.tweaks") {
++#preferences-root,
++.felt-privacy-body,
++.nova-tokens
++ { 
++    --border-radius-circle: 7px !important;
++    --border-radius-xsmall: 7px !important;
++    --border-radius-small: 7px !important;
++    --border-radius-medium: 7px !important;
++    --border-radius-xlarge: 7px !important;
++    --button-border-radius: 7px !important;
++    --input-search-border-radius: 7px !important;
++    --input-text-border-radius: 7px !important;
++    --menuitem-border-radius: 7px !important;
++    --page-nav-button-border-radius: 7px !important;
++    --page-nav-button-border-radius-focused: 7px !important;
++    --panel-border-radius: 7px !important;
++    --panel-menuitem-border-radius: 7px !important;
++    --popup-border-radius: 7px !important;
++    --tab-border-radius: 7px !important;
++    --toolbarbutton-border-radius: 7px !important;
++    --content-search-handoff-ui-border-radius: 7px !important;
++    --card-border-radius: 7px !important;
++    --panel-list-border-radius: 7px !important;
++    --panel-item-button-border-radius: 7px !important;
++  }
++
++@-moz-document url-prefix("about:addons") {
++  .tab-group {
++    border-radius: 0px !important;
++    }
++
++  .tab-group > button.tab-button {
++    border-radius: 0px !important;
++    }
++
++  addon-details .addon-detail-row,
++  addon-details .addon-detail-sitepermissions {
++    border-top-left-radius: 0px !important;
++    border-top-right-radius: 0px !important;
++    }
++  }
++
++@-moz-document url-prefix("about:preferences") {
++  moz-message-bar {
++    --message-bar-icon-container-border-radius: 7px !important;
++    --message-bar-icon-container-border-radius-start-start: 7px !important;
++    --message-bar-icon-container-border-radius-start-end: 0px !important;
++    --message-bar-icon-container-border-radius-end-start: 7px !important;
++    --message-bar-icon-container-border-radius-end-end: 0px !important;
++    }
++  }
++
++@-moz-document url-prefix("about:") {
++  #mainPrefPane setting-pane section setting-group moz-card {
++    border-radius: 7px !important;
++  }
++
++  moz-message-bar {
++    --message-bar-icon-container-border-radius-start-end: 0px !important;
++    --message-bar-icon-container-border-radius-end-end: 0px !important;
++  }
++
++  * {
++   --color-accent-primary: light-dark(#00ACFF, #6B9AC0) !important;
++   --color-accent-secondary: light-dark(#00ACFF, #6B9AC0) !important;
++   --button-background-color-hover: light-dark(#6cdfff, #6B9AC0) !important;
++   --page-nav-button-border-radius: 7px !important;
++   --card-border-radius: 7px !important;
++    }
++
++  button:hover, .button:hover {
++  background-color: #6B9AC0 !important;
++    }
++  }
++
++* {
++   --color-accent-primary: light-dark(#00ACFF, #6B9AC0) !important;
++   --color-accent-secondary: light-dark(#00ACFF, #6B9AC0) !important;
++   --background-color-information: light-dark(#00ACFF, #6B9AC0) !important;
++   --icon-color-information: light-dark(white, white) !important;
++   --button-background-color-hover: light-dark(#6cdfff, #6B9AC0) !important;
++   --button-color-hover: light-dark(#6cdfff, #6B9AC0) !important;
++   --newtab-button-hover-background: light-dark(#6cdfff, #6B9AC0) !important;
++   --fc-button-color-hover: light-dark(#6cdfff, #6B9AC0) !important;
++   --fc-primary-button-color-hover: light-dark(#6cdfff	, #6B9AC0) !important;
++   --button-border-color: light-dark(#6B9AC0, #6B9AC0) !important;
++   --button-border-color-ghost-hover: light-dark(#6cdfff, #6B9AC0) !important;
++   --color-accent-primary-active: light-dark(#00c4ff, #8eceff) !important;
++   --color-accent-primary-hover: light-dark(#00c4ff, #8eceff) !important;
++   --button-background-color-active: light-dark(#00ACFF, #6B9AC0) !important;
++   --button-text-color-hover: light-dark(white, white) !important;
++   --button-background-color-primary: light-dark(#00ACFF, #6B9AC0) !important;
++   --button-background-color-primary-disabled: light-dark(#00ACFF, #6B9AC0) !important;
++   --button-border-radius: 7px !important;
++   --page-nav-button-border-radius: 7px !important;
++   --card-border-radius: 7px !important;
++   --input-search-border-radius: 7px !important;
++   --panel-list-border-radius: 7px !important;
++   --panel-item-button-border-radius: 7px !important;
++  }
++}
++
+ :host(.anonymous-content-host),
+ :root {
+   /* Keep these in sync with:
+
