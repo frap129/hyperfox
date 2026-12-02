@@ -5,3 +5,7 @@ urlbar-webgl-blocked =
     .tooltiptext = Bu sitenin WebGL içeriği oluşturmasını engelledin.
 urlbar-eme-blocked =
     .tooltiptext = Bu sitenin DRM Kontrollü içerik oynatmasını engellediniz.
+mullvad-doh-notification-body = Mullvad Secure DNS hizmeti <strong>sonlandırılıyor</strong>. Lütfen DNS ayarlarınızı gözden geçirin.
+mullvad-doh-notification-settings-button =
+    .label = Ayarları gözden geçir
+panel-enable-jit = JavaScript JIT etkinleştir
