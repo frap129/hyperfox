@@ -1,6 +1,6 @@
 <div align="center">
 
-![Librewolf Logo](./patches/pref-pane/category-librewolf.svg)
+![LibreWolf Logo](./patches/pref-pane/category-librewolf.svg)
 
 # LibreWolf
 
