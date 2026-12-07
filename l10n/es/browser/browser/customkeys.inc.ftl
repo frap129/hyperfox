@@ -1,1 +1,1 @@
-customkeys-file-new-tab-current-container = Pestaña en este contenedor
+customkeys-file-new-tab-current-container = Nueva Pestaña en este contenedor
