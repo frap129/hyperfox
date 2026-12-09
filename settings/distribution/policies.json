@@ -22,6 +22,9 @@
             },
             "SpeechRecognition": {
                 "Value": "blocked"
+            },
+            "CustomWidgets": {
+                "Value": "blocked"
             }
         },
         "AppUpdateURL": "https://localhost",

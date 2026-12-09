@@ -1,7 +1,7 @@
 Delete the cookie permission on profile upgrade, due to it having being used for both sanitzing on shutdown exceptions and partitioning removal in the past
 ---
 diff --git a/browser/components/ProfileDataUpgrader.sys.mjs b/browser/components/ProfileDataUpgrader.sys.mjs
-index f2305fb62d..3e61e2df1f 100644
+index 6b3808100a..f04855cdfe 100644
 --- a/browser/components/ProfileDataUpgrader.sys.mjs
 +++ b/browser/components/ProfileDataUpgrader.sys.mjs
 @@ -1030,6 +1030,9 @@ export let ProfileDataUpgrader = {

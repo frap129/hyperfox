@@ -35,10 +35,10 @@ index 0000000000..8589aac5a4
 +  "local-settings.js",
 +]
 diff --git a/moz.build b/moz.build
-index d839dd7756..43d17cf333 100644
+index 24ec1c5c62..3b9dba33dd 100644
 --- a/moz.build
 +++ b/moz.build
-@@ -365,6 +365,8 @@ SPHINX_TREES["ai-agent-tools/skills"] = ".agents/skills"
+@@ -373,6 +373,8 @@ SPHINX_TREES["ai-agent-tools/skills"] = ".agents/skills"
  
  include("build/templates.mozbuild")
  

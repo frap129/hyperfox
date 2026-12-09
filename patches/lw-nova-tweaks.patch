@@ -1,8 +1,10 @@
+Tweak the Nova redesign
+---
 diff --git a/browser/themes/shared/browser-shared.css b/browser/themes/shared/browser-shared.css
-index 8a055a2..0d48712 100644
+index 541cd544e7..6947353f53 100644
 --- a/browser/themes/shared/browser-shared.css
 +++ b/browser/themes/shared/browser-shared.css
-@@ -302,6 +302,59 @@ body {
+@@ -301,6 +301,59 @@ body {
    }
  }
  
@@ -63,7 +65,7 @@ index 8a055a2..0d48712 100644
   * the top-edge blur, so keep the chat containers below the toolbox
   * but not the sidebar so the shadow doesn't spill onto it. */
 diff --git a/toolkit/themes/shared/in-content/common-shared.css b/toolkit/themes/shared/in-content/common-shared.css
-index d09e371..c985cd4 100644
+index d09e3713fa..c985cd4e76 100644
 --- a/toolkit/themes/shared/in-content/common-shared.css
 +++ b/toolkit/themes/shared/in-content/common-shared.css
 @@ -8,6 +8,115 @@
@@ -182,4 +184,3 @@ index d09e371..c985cd4 100644
  :host(.anonymous-content-host),
  :root {
    /* Keep these in sync with:
-

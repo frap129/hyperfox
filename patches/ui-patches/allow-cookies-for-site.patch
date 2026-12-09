@@ -58,10 +58,10 @@ index a5becd02ae..20d1f1e2db 100644
  
    setURI(uri) {
 diff --git a/browser/base/content/browser-trustPanel.js b/browser/base/content/browser-trustPanel.js
-index d471bed01d..51fe7c0b7c 100644
+index d28ff1cf3e..0921c3a8bf 100644
 --- a/browser/base/content/browser-trustPanel.js
 +++ b/browser/base/content/browser-trustPanel.js
-@@ -400,6 +400,9 @@ class TrustPanel {
+@@ -421,6 +421,9 @@ class TrustPanel {
        document
          .getElementById("trustpanel-toggle")
          .addEventListener("click", () => this.#toggleTrackingProtection());
@@ -69,9 +69,9 @@ index d471bed01d..51fe7c0b7c 100644
 +        .getElementById("identity-popup-allow-sitedata-button")
 +        .addEventListener("click", () => this.#toggleCookiesAllowed());
        document
-         .getElementById("identity-popup-remove-cert-exception")
-         .addEventListener("click", () => this.#removeCertException());
-@@ -500,6 +503,30 @@ class TrustPanel {
+         .getElementById("trackercount-toggle")
+         .addEventListener("click", () => this.#toggleTrackerCount());
+@@ -524,6 +527,30 @@ class TrustPanel {
      BrowserCommands.reload();
    }
  
@@ -102,17 +102,17 @@ index d471bed01d..51fe7c0b7c 100644
    async showPopup(opts = {}) {
      // Avoid flicker between the mouseup and panel shown by manually
      // setting open attribute.
-@@ -921,6 +948,9 @@ class TrustPanel {
+@@ -976,6 +1003,9 @@ class TrustPanel {
        { host: this.#displayHost }
      );
  
 +    let toggleCookies = document.getElementById("identity-popup-allow-sitedata-toggle");
 +    toggleCookies.toggleAttribute("pressed", this.#areCookiesAllowed());
 +
-     let hostElement = document.getElementById("trustpanel-popup-host");
-     hostElement.setAttribute("value", this.#displayHost);
-     hostElement.setAttribute("tooltiptext", this.#displayHost);
-@@ -960,6 +990,11 @@ class TrustPanel {
+     let trackerCountToggle = document.getElementById("trackercount-toggle");
+     trackerCountToggle.toggleAttribute(
+       "pressed",
+@@ -1026,6 +1056,11 @@ class TrustPanel {
        "hidden",
        isPrivate
      );
@@ -141,10 +141,10 @@ index 7135a8cb0d..ff6b46d5dd 100644
        <vbox id="identity-popup-jit-footer"
              class="panel-subview-footer-button">
 diff --git a/browser/components/controlcenter/content/trustPanel.inc.xhtml b/browser/components/controlcenter/content/trustPanel.inc.xhtml
-index 000e6bd625..4ef1b460af 100644
+index 4a5e1ff66f..bd6c27943f 100644
 --- a/browser/components/controlcenter/content/trustPanel.inc.xhtml
 +++ b/browser/components/controlcenter/content/trustPanel.inc.xhtml
-@@ -75,6 +75,13 @@
+@@ -81,6 +81,13 @@
            <toolbarbutton data-l10n-id="trustpanel-clear-cookies-button" id="trustpanel-clear-cookies-button" class="subviewbutton subviewbutton-nav"></toolbarbutton>
          </vbox>
  

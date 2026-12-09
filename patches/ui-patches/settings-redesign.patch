@@ -1,7 +1,7 @@
 Remove unwanted settings and add our own custom ones. This patch also includes some minor layout improvements to make navigating settings not open 500 submenus
 ---
 diff --git a/browser/components/backup/BackupService.sys.mjs b/browser/components/backup/BackupService.sys.mjs
-index 1a2a6706a8..ef88239e9e 100644
+index cd48402faa..872b257464 100644
 --- a/browser/components/backup/BackupService.sys.mjs
 +++ b/browser/components/backup/BackupService.sys.mjs
 @@ -658,7 +658,7 @@ export class BackupService extends EventTarget {
@@ -14,7 +14,7 @@ index 1a2a6706a8..ef88239e9e 100644
    /**
     * The name of the backup archive file. Should be localized.
 diff --git a/browser/components/controlcenter/content/trustPanel.inc.xhtml b/browser/components/controlcenter/content/trustPanel.inc.xhtml
-index 65f8089b0a..a46e2106e5 100644
+index bd6c27943f..ff772a8caf 100644
 --- a/browser/components/controlcenter/content/trustPanel.inc.xhtml
 +++ b/browser/components/controlcenter/content/trustPanel.inc.xhtml
 @@ -35,7 +35,6 @@
@@ -26,10 +26,37 @@ index 65f8089b0a..a46e2106e5 100644
                <label when-connection="secure secure-ev secure-etsi secure-cert-user-overridden chrome file extension net-error-page https-only-error-page"
                       id="trustpanel-header"
 diff --git a/browser/components/preferences/config/about-firefox.mjs b/browser/components/preferences/config/about-firefox.mjs
-index c28905c8da..307eb950a2 100644
+index 0d2135d..307eb95 100644
 --- a/browser/components/preferences/config/about-firefox.mjs
 +++ b/browser/components/preferences/config/about-firefox.mjs
-@@ -576,14 +576,6 @@ SettingGroupManager.registerGroups({
+@@ -17,8 +17,6 @@ const BACKGROUND_UPDATE_CHANGED_TOPIC =
+   UpdateUtils.PER_INSTALLATION_PREFS["app.update.background.enabled"]
+     .observerTopic;
+ 
+-const NEWSLETTER_LOCALES = new Set(["en-US", "en-CA", "en-GB", "de", "fr"]);
+-
+ if (AppConstants.MOZ_UPDATER) {
+   Preferences.addAll([
+     { id: "app.update.disable_button.showUpdateHistory", type: "bool" },
+@@ -474,17 +472,6 @@ Preferences.addSetting({
+   id: "supportShareIdeas",
+ });
+ 
+-// Firefox newsletter settings
+-Preferences.addSetting({
+-  id: "newsletterSignUp",
+-  setup(emitChange) {
+-    Services.obs.addObserver(emitChange, "intl:app-locales-changed");
+-    return () =>
+-      Services.obs.removeObserver(emitChange, "intl:app-locales-changed");
+-  },
+-  visible: () => NEWSLETTER_LOCALES.has(Services.locale.appLocaleAsBCP47),
+-});
+-
+ SettingGroupManager.registerGroups({
+   updates: {
+     l10nId: "update-application-heading",
+@@ -589,36 +576,8 @@ SettingGroupManager.registerGroups({
              control: "moz-box-link",
              supportPage: "preferences",
            },
@@ -44,19 +71,41 @@ index c28905c8da..307eb950a2 100644
          ],
        },
      ],
+   },
+-  newsletter: {
+-    l10nId: "newsletter-settings-heading",
+-    iconSrc: "chrome://global/skin/icons/newsfeed.svg",
+-    headingLevel: 2,
+-    items: [
+-      {
+-        id: "newsletterSignUp",
+-        l10nId: "newsletter-sign-up-link",
+-        control: "moz-box-link",
+-        controlAttrs: {
+-          href: `https://www.firefox.com/newsletter/?${new URLSearchParams({
+-            utm_source: "firefox-settings",
+-            utm_campaign: "newsletter-signup",
+-            utm_medium: "referral",
+-            utm_content: "about-firefox",
+-          })}`,
+-        },
+-      },
+-    ],
+-  },
+ });
 diff --git a/browser/components/preferences/config/account-sync.mjs b/browser/components/preferences/config/account-sync.mjs
-index ba733ba019..7352324f77 100644
+index 95f4fc4cab..43548d01f8 100644
 --- a/browser/components/preferences/config/account-sync.mjs
 +++ b/browser/components/preferences/config/account-sync.mjs
-@@ -47,6 +47,7 @@ Preferences.addAll([
-   { id: "services.sync.engine.creditcards", type: "bool" },
-   { id: "services.sync.engine.addons", type: "bool" },
+@@ -49,6 +49,7 @@ Preferences.addAll([
    { id: "services.sync.engine.prefs", type: "bool" },
+   // Dismissable Migration Notification
+   { id: "services.sync.cwtsMigrationNotification.dismissed", type: "bool" },
 +  { id: "identity.fxaccounts.enabled", type: "bool" },
  ]);
  
  /**
-@@ -840,12 +841,27 @@ let perDeviceSyncEnabled = Services.prefs.getBoolPref(
+@@ -874,11 +875,27 @@ let perDeviceSyncEnabled = Services.prefs.getBoolPref(
    false
  );
  
@@ -83,13 +132,12 @@ index ba733ba019..7352324f77 100644
  SettingGroupManager.registerGroups({
 -  defaultBrowserSync: createDefaultBrowserConfig({
 -    includeIsDefaultPane: false,
--    inProgress: true,
 -    hiddenFromSearch: true,
 -  }),
    accountDisabled: {
-     inProgress: true,
      hidden: accountsEnabled,
-@@ -858,6 +874,10 @@ SettingGroupManager.registerGroups({
+     items: [
+@@ -890,6 +907,10 @@ SettingGroupManager.registerGroups({
          supportPage: "managed-browser-firefox",
          headingLevel: 2,
        },
@@ -100,7 +148,7 @@ index ba733ba019..7352324f77 100644
      ],
    },
    account: {
-@@ -956,6 +976,10 @@ SettingGroupManager.registerGroups({
+@@ -987,6 +1008,10 @@ SettingGroupManager.registerGroups({
            },
          ],
        },
@@ -191,10 +239,10 @@ index 7675fab225..05001f4257 100644
    },
    browserIconEntry: {
 diff --git a/browser/components/preferences/config/default-browser.mjs b/browser/components/preferences/config/default-browser.mjs
-index b79df14173..01495040cc 100644
+index 0f540fc2d2..a17a2b7103 100644
 --- a/browser/components/preferences/config/default-browser.mjs
 +++ b/browser/components/preferences/config/default-browser.mjs
-@@ -77,17 +77,13 @@ export function createDefaultBrowserConfig({
+@@ -76,17 +76,13 @@ export function createDefaultBrowserConfig({
  } = {}) {
    const isDefaultPane = {
      id: "isDefaultPane",
@@ -214,7 +262,7 @@ index b79df14173..01495040cc 100644
      control: "moz-promo",
      options: [
        {
-@@ -101,10 +97,6 @@ export function createDefaultBrowserConfig({
+@@ -100,10 +96,6 @@ export function createDefaultBrowserConfig({
          },
        },
      ],
@@ -272,10 +320,10 @@ index 3e873df5b8..745eed61fa 100644
          id: "translationsManageButton",
          loadPane: "translations",
 diff --git a/browser/components/preferences/config/privacy.mjs b/browser/components/preferences/config/privacy.mjs
-index bdcbd11cd7..c6bf940fb1 100644
+index c7d5d44454..ee46fdd1da 100644
 --- a/browser/components/preferences/config/privacy.mjs
 +++ b/browser/components/preferences/config/privacy.mjs
-@@ -482,6 +482,31 @@ Preferences.addAll([
+@@ -451,6 +451,31 @@ Preferences.addAll([
  
    // Privacy segmentation section
    { id: "browser.dataFeatureRecommendations.enabled", type: "bool" },
@@ -307,7 +355,7 @@ index bdcbd11cd7..c6bf940fb1 100644
  ]);
  
  if (SECURITY_PRIVACY_STATUS_CARD_ENABLED) {
-@@ -539,6 +564,75 @@ if (SECURITY_PRIVACY_STATUS_CARD_ENABLED) {
+@@ -508,6 +533,75 @@ if (SECURITY_PRIVACY_STATUS_CARD_ENABLED) {
    ]);
  }
  
@@ -383,7 +431,7 @@ index bdcbd11cd7..c6bf940fb1 100644
  SettingGroupManager.registerGroups({
    httpsOnly: {
      l10nId: "httpsonly-group",
-@@ -615,38 +709,6 @@ SettingGroupManager.registerGroups({
+@@ -584,38 +678,6 @@ SettingGroupManager.registerGroups({
        },
      ],
    },
@@ -420,16 +468,15 @@ index bdcbd11cd7..c6bf940fb1 100644
 -    ],
 -  },
    nonTechnicalPrivacy: {
-     l10nId: "non-technical-privacy-group",
-     headingLevel: 2,
-@@ -696,39 +758,44 @@ SettingGroupManager.registerGroups({
+     l10nId: "non-technical-privacy-heading",
+     iconSrc: "chrome://browser/skin/controlcenter/tracking-protection.svg",
+@@ -644,37 +706,44 @@ SettingGroupManager.registerGroups({
            role: "status",
          },
        },
 -    ],
 -  },
 -  securityPrivacyStatus: {
--    inProgress: true,
 -    card: "never",
 -    items: [
        {
@@ -454,7 +501,6 @@ index bdcbd11cd7..c6bf940fb1 100644
      ],
    },
 -  securityPrivacyWarnings: {
--    inProgress: true,
 -    card: "never",
 +  fingerPrinting: {
 +    l10nId: "librewolf-broken-heading2",
@@ -494,7 +540,7 @@ index bdcbd11cd7..c6bf940fb1 100644
        },
      ],
    },
-@@ -872,10 +939,6 @@ SettingGroupManager.registerGroups({
+@@ -741,10 +810,6 @@ SettingGroupManager.registerGroups({
            },
          ],
        },
@@ -505,7 +551,7 @@ index bdcbd11cd7..c6bf940fb1 100644
      ],
    },
    networkProxy: {
-@@ -1040,13 +1103,10 @@ SettingGroupManager.registerGroups({
+@@ -815,13 +880,10 @@ SettingGroupManager.registerGroups({
      ],
    },
    historyAdvanced: {
@@ -521,9 +567,9 @@ index bdcbd11cd7..c6bf940fb1 100644
        {
          id: "rememberHistory",
          l10nId: "history-remember-browser-option",
-@@ -1246,19 +1306,15 @@ SettingGroupManager.registerGroups({
+@@ -1016,19 +1078,15 @@ SettingGroupManager.registerGroups({
+   },
    etpAdvanced: {
-     inProgress: true,
      headingLevel: 2,
 -    l10nId: "preferences-etp-advanced-settings-group",
 +    l10nId: "librewolf-etp",
@@ -543,7 +589,7 @@ index bdcbd11cd7..c6bf940fb1 100644
            {
              id: "etpLevelStrict",
              subcategory: "etp-strict-control",
-@@ -1280,20 +1336,6 @@ SettingGroupManager.registerGroups({
+@@ -1050,20 +1108,6 @@ SettingGroupManager.registerGroups({
                },
              ],
            },
@@ -564,7 +610,7 @@ index bdcbd11cd7..c6bf940fb1 100644
          ],
        },
        {
-@@ -1309,12 +1351,6 @@ SettingGroupManager.registerGroups({
+@@ -1079,12 +1123,6 @@ SettingGroupManager.registerGroups({
            },
          ],
        },
@@ -578,7 +624,7 @@ index bdcbd11cd7..c6bf940fb1 100644
          id: "etpLevelWarning",
          control: "moz-promo",
 diff --git a/browser/components/preferences/config/tabs-browsing.mjs b/browser/components/preferences/config/tabs-browsing.mjs
-index 14e70a6166..d93ea12c04 100644
+index 5c420448ed..a52f3f4b7e 100644
 --- a/browser/components/preferences/config/tabs-browsing.mjs
 +++ b/browser/components/preferences/config/tabs-browsing.mjs
 @@ -109,6 +109,15 @@ Preferences.addAll([
@@ -635,7 +681,7 @@ index 14e70a6166..d93ea12c04 100644
  // Tabs settings
  
  // "Opening" tabs settings
-@@ -595,6 +635,7 @@ Preferences.addSetting({
+@@ -593,6 +633,7 @@ Preferences.addSetting({
  Preferences.addSetting({
    id: "playDRMContent",
    pref: "media.eme.enabled",
@@ -643,7 +689,7 @@ index 14e70a6166..d93ea12c04 100644
    visible: () => {
      if (!Services.prefs.getBoolPref("browser.eme.ui.enabled", false)) {
        return false;
-@@ -608,6 +649,26 @@ Preferences.addSetting({
+@@ -606,6 +647,26 @@ Preferences.addSetting({
      }
      return true;
    },
@@ -670,7 +716,7 @@ index 14e70a6166..d93ea12c04 100644
  });
  
  // Performance settings
-@@ -645,16 +706,6 @@ Preferences.addSetting({
+@@ -643,16 +704,6 @@ Preferences.addSetting({
    },
  });
  
@@ -687,7 +733,7 @@ index 14e70a6166..d93ea12c04 100644
  // Browser layout settings
  Preferences.addSetting({
    id: "browserLayoutRadioGroup",
-@@ -847,6 +898,16 @@ SettingGroupManager.registerGroups({
+@@ -845,6 +896,16 @@ SettingGroupManager.registerGroups({
        },
      ],
    },
@@ -704,7 +750,7 @@ index 14e70a6166..d93ea12c04 100644
    media: {
      l10nId: "settings-media-group",
      headingLevel: 2,
-@@ -869,6 +930,11 @@ SettingGroupManager.registerGroups({
+@@ -867,6 +928,11 @@ SettingGroupManager.registerGroups({
          l10nId: "play-drm-content",
          supportPage: "drm-content",
        },
@@ -716,7 +762,7 @@ index 14e70a6166..d93ea12c04 100644
      ],
    },
    performance: {
-@@ -887,25 +953,6 @@ SettingGroupManager.registerGroups({
+@@ -885,25 +951,6 @@ SettingGroupManager.registerGroups({
        },
      ],
    },
@@ -742,7 +788,7 @@ index 14e70a6166..d93ea12c04 100644
    // Bug 2028609: the following sections are needed to ensure settings keep
    // working in legacy views, and can be removed when the pref is flipped
    drm: {
-@@ -937,18 +984,6 @@ SettingGroupManager.registerGroups({
+@@ -935,18 +982,6 @@ SettingGroupManager.registerGroups({
            },
          ],
        },
@@ -762,18 +808,27 @@ index 14e70a6166..d93ea12c04 100644
          id: "linkPreviewEnabled",
          l10nId: "link-preview-settings-enable",
 diff --git a/browser/components/preferences/preferences.js b/browser/components/preferences/preferences.js
-index df1663c5a7..aaa262990f 100644
+index 3d1fb3e..d1d2d6b 100644
 --- a/browser/components/preferences/preferences.js
 +++ b/browser/components/preferences/preferences.js
-@@ -310,7 +310,6 @@ const CONFIG_PANES = Object.freeze({
+@@ -251,7 +251,7 @@ const CONFIG_PANES = Object.freeze({
+   about: {
+     l10nId: "about-firefox-header",
+     iconSrc: "chrome://browser/skin/sidebar/firefox.svg",
+-    groupIds: ["updates", "support", "newsletter"],
++    groupIds: ["updates", "support"],
+     module: "chrome://browser/content/preferences/config/about-firefox.mjs",
+     visible: () => srdSectionPrefs.all,
+   },
+@@ -304,7 +304,6 @@ const CONFIG_PANES = Object.freeze({
        "httpsOnly",
        "networkProxy",
        "privacyPanel",
 -      "browsingProtection",
        "certificates",
      ],
-     replaces: "privacy",
-@@ -445,13 +444,12 @@ const CONFIG_PANES = Object.freeze({
+   },
+@@ -443,13 +442,12 @@ const CONFIG_PANES = Object.freeze({
      l10nId: "pane-privacy-section",
      iconSrc: "chrome://browser/skin/preferences/category-privacy-security.svg",
      groupIds: [
@@ -782,15 +837,15 @@ index df1663c5a7..aaa262990f 100644
 -      "etpStatus",
 +      "etpAdvanced",
        "ipprotection",
-       "cookiesAndSiteData2",
--      "history2",
+       "cookiesAndSiteData",
+-      "history",
 +      "historyAdvanced",
-       "nonTechnicalPrivacy2",
+       "nonTechnicalPrivacy",
 +      "fingerPrinting",
        "dnsOverHttps",
        "connectionLink",
      ],
-@@ -475,7 +473,6 @@ const CONFIG_PANES = Object.freeze({
+@@ -471,7 +469,6 @@ const CONFIG_PANES = Object.freeze({
      l10nId: "account-sync-section",
      iconSrc: "chrome://browser/skin/fxa/avatar-empty.svg",
      groupIds: [
@@ -798,7 +853,7 @@ index df1663c5a7..aaa262990f 100644
        "accountDisabled",
        "account",
        "sync",
-@@ -501,10 +498,10 @@ const CONFIG_PANES = Object.freeze({
+@@ -496,10 +493,10 @@ const CONFIG_PANES = Object.freeze({
        "browserLayout",
        "tabs",
        "pageNavigation",
@@ -810,7 +865,7 @@ index df1663c5a7..aaa262990f 100644
      ],
      iconSrc: "chrome://global/skin/icons/cursor-arrow.svg",
      module: "chrome://browser/content/preferences/config/tabs-browsing.mjs",
-@@ -670,7 +667,6 @@ function init_all() {
+@@ -638,7 +635,6 @@ function init_all() {
      gotoPref(event.target.view);
    });
  
@@ -818,35 +873,8 @@ index df1663c5a7..aaa262990f 100644
    maybeDisplayTLSKeyLoggingNotice();
  
    window.addEventListener("hashchange", onHashChange);
-diff --git a/browser/components/preferences/privacy.inc.xhtml b/browser/components/preferences/privacy.inc.xhtml
-index 78e2e934cf..7148155afc 100644
---- a/browser/components/preferences/privacy.inc.xhtml
-+++ b/browser/components/preferences/privacy.inc.xhtml
-@@ -15,9 +15,6 @@
-   <html:h1 data-l10n-id="privacy-header"/>
- </hbox>
- 
--<html:setting-group hidden="true" groupid="securityPrivacyStatus" data-category="panePrivacy" data-srd-migrated="" />
--<html:setting-group hidden="true" groupid="securityPrivacyWarnings" data-category="panePrivacy" data-srd-migrated="" />
--
- <!-- Enhanced Tracking Protection Status Section -->
- <html:setting-group groupid="etpStatus" id="etpStatusCard" data-category="panePrivacy" data-subcategory="etpStatus" hidden="true" data-srd-migrated=""></html:setting-group>
- 
-diff --git a/browser/components/preferences/privacy.js b/browser/components/preferences/privacy.js
-index 885d4e14e1..8a35e5fdd9 100644
---- a/browser/components/preferences/privacy.js
-+++ b/browser/components/preferences/privacy.js
-@@ -615,8 +615,6 @@ var gPrivacyPane = {
-   init() {
-     initSettingGroup("nonTechnicalPrivacy");
-     initSettingGroup("nonTechnicalPrivacy2");
--    initSettingGroup("securityPrivacyStatus");
--    initSettingGroup("securityPrivacyWarnings");
-     initSettingGroup("httpsOnly");
-     initSettingGroup("browsingProtection");
-     initSettingGroup("cookiesAndSiteData");
 diff --git a/browser/extensions/newtab/lib/AboutPreferences.sys.mjs b/browser/extensions/newtab/lib/AboutPreferences.sys.mjs
-index 8ef7c283dd..268849d229 100644
+index 7f040d4611..0f19943500 100644
 --- a/browser/extensions/newtab/lib/AboutPreferences.sys.mjs
 +++ b/browser/extensions/newtab/lib/AboutPreferences.sys.mjs
 @@ -106,6 +106,7 @@ export class AboutPreferences {
@@ -857,7 +885,7 @@ index 8ef7c283dd..268849d229 100644
        {
          id: "browser.newtabpage.activity-stream.system.showWeather",
          type: "bool",
-@@ -243,6 +244,11 @@ export class AboutPreferences {
+@@ -246,6 +247,11 @@ export class AboutPreferences {
        });
      }
  
@@ -869,7 +897,7 @@ index 8ef7c283dd..268849d229 100644
      // Search
      Preferences.addSetting({
        id: "webSearch",
-@@ -488,6 +494,11 @@ export class AboutPreferences {
+@@ -491,6 +497,11 @@ export class AboutPreferences {
              type: "info",
            },
          },
@@ -881,7 +909,7 @@ index 8ef7c283dd..268849d229 100644
          {
            id: "chooseWallpaper",
            l10nId: "home-prefs-choose-wallpaper-link2",
-@@ -638,39 +649,6 @@ export class AboutPreferences {
+@@ -641,39 +652,6 @@ export class AboutPreferences {
              },
            ],
          },
@@ -921,24 +949,11 @@ index 8ef7c283dd..268849d229 100644
        ],
      };
    }
-diff --git a/browser/locales/en-US/browser/preferences/preferences.ftl b/browser/locales/en-US/browser/preferences/preferences.ftl
-index c89736e40d..a310b8d0f9 100644
---- a/browser/locales/en-US/browser/preferences/preferences.ftl
-+++ b/browser/locales/en-US/browser/preferences/preferences.ftl
-@@ -1938,8 +1938,6 @@ sitedata-cookies-exceptions3 =
- 
- content-blocking-enhanced-tracking-protection = Enhanced Tracking Protection
- 
--content-blocking-section-top-level-description = Trackers follow you around online to collect information about your browsing habits and interests. { -brand-short-name } blocks many of these trackers and other malicious scripts.
--
- content-blocking-learn-more = Learn more
- 
- content-blocking-fpi-incompatibility-warning = You are using First Party Isolation (FPI), which overrides some of { -brand-short-name }’s cookie settings.
 diff --git a/browser/themes/shared/jar.inc.mn b/browser/themes/shared/jar.inc.mn
-index 2ee4fc2ce2..cfc38e0315 100644
+index c1f70e89f1..6d3780cd36 100644
 --- a/browser/themes/shared/jar.inc.mn
 +++ b/browser/themes/shared/jar.inc.mn
-@@ -300,7 +300,7 @@
+@@ -294,7 +294,7 @@
    skin/classic/browser/search-indicator-badge-add.svg          (../shared/search/search-indicator-badge-add.svg)
    skin/classic/browser/searchbar.css                           (../shared/search/searchbar.css)
  
@@ -1044,3 +1059,16 @@ index 0000000000..7c552cc99c
 +       transform="matrix(0.23203125,0.40188991,-0.99392962,0.57384553,246.21921,73.888081)" />
 +  </g>
 +</svg>
+diff --git a/browser/app/profile/firefox.js b/browser/app/profile/firefox.js
+index cf1a239..333d9bb 100644
+--- a/browser/app/profile/firefox.js
++++ b/browser/app/profile/firefox.js
+@@ -2301,7 +2301,7 @@ pref("browser.aboutwelcome.experimentsGate.minDisplayMs", 3000);
+ pref("browser.aboutwelcome.experimentsGate.maxDisplayMs", 8000);
+ 
+ // Global Nova redesign enabled pref
+-pref("browser.nova.enabled", true, locked);
++pref("browser.nova.enabled", true);
+ 
+ // Disable singleProfile messaging mitigation (Bug 1963213) for multiProfile feature users
+ pref("messaging-system.profile.singleProfileMessaging.disable", true);
