@@ -26,10 +26,37 @@ index bd6c27943f..ff772a8caf 100644
                <label when-connection="secure secure-ev secure-etsi secure-cert-user-overridden chrome file extension net-error-page https-only-error-page"
                       id="trustpanel-header"
 diff --git a/browser/components/preferences/config/about-firefox.mjs b/browser/components/preferences/config/about-firefox.mjs
-index 96a708ae6a..10b522a758 100644
+index 0d2135d..307eb95 100644
 --- a/browser/components/preferences/config/about-firefox.mjs
 +++ b/browser/components/preferences/config/about-firefox.mjs
-@@ -647,14 +647,6 @@ SettingGroupManager.registerGroups({
+@@ -17,8 +17,6 @@ const BACKGROUND_UPDATE_CHANGED_TOPIC =
+   UpdateUtils.PER_INSTALLATION_PREFS["app.update.background.enabled"]
+     .observerTopic;
+ 
+-const NEWSLETTER_LOCALES = new Set(["en-US", "en-CA", "en-GB", "de", "fr"]);
+-
+ if (AppConstants.MOZ_UPDATER) {
+   Preferences.addAll([
+     { id: "app.update.disable_button.showUpdateHistory", type: "bool" },
+@@ -474,17 +472,6 @@ Preferences.addSetting({
+   id: "supportShareIdeas",
+ });
+ 
+-// Firefox newsletter settings
+-Preferences.addSetting({
+-  id: "newsletterSignUp",
+-  setup(emitChange) {
+-    Services.obs.addObserver(emitChange, "intl:app-locales-changed");
+-    return () =>
+-      Services.obs.removeObserver(emitChange, "intl:app-locales-changed");
+-  },
+-  visible: () => NEWSLETTER_LOCALES.has(Services.locale.appLocaleAsBCP47),
+-});
+-
+ SettingGroupManager.registerGroups({
+   updates: {
+     l10nId: "update-application-heading",
+@@ -589,36 +576,8 @@ SettingGroupManager.registerGroups({
              control: "moz-box-link",
              supportPage: "preferences",
            },
@@ -44,6 +71,28 @@ index 96a708ae6a..10b522a758 100644
          ],
        },
      ],
+   },
+-  newsletter: {
+-    l10nId: "newsletter-settings-heading",
+-    iconSrc: "chrome://global/skin/icons/newsfeed.svg",
+-    headingLevel: 2,
+-    items: [
+-      {
+-        id: "newsletterSignUp",
+-        l10nId: "newsletter-sign-up-link",
+-        control: "moz-box-link",
+-        controlAttrs: {
+-          href: `https://www.firefox.com/newsletter/?${new URLSearchParams({
+-            utm_source: "firefox-settings",
+-            utm_campaign: "newsletter-signup",
+-            utm_medium: "referral",
+-            utm_content: "about-firefox",
+-          })}`,
+-        },
+-      },
+-    ],
+-  },
+ });
 diff --git a/browser/components/preferences/config/account-sync.mjs b/browser/components/preferences/config/account-sync.mjs
 index 95f4fc4cab..43548d01f8 100644
 --- a/browser/components/preferences/config/account-sync.mjs
@@ -759,9 +808,18 @@ index 5c420448ed..a52f3f4b7e 100644
          id: "linkPreviewEnabled",
          l10nId: "link-preview-settings-enable",
 diff --git a/browser/components/preferences/preferences.js b/browser/components/preferences/preferences.js
-index 3d1fb3e7de..6a3152a123 100644
+index 3d1fb3e..d1d2d6b 100644
 --- a/browser/components/preferences/preferences.js
 +++ b/browser/components/preferences/preferences.js
+@@ -251,7 +251,7 @@ const CONFIG_PANES = Object.freeze({
+   about: {
+     l10nId: "about-firefox-header",
+     iconSrc: "chrome://browser/skin/sidebar/firefox.svg",
+-    groupIds: ["updates", "support", "newsletter"],
++    groupIds: ["updates", "support"],
+     module: "chrome://browser/content/preferences/config/about-firefox.mjs",
+     visible: () => srdSectionPrefs.all,
+   },
 @@ -304,7 +304,6 @@ const CONFIG_PANES = Object.freeze({
        "httpsOnly",
        "networkProxy",
