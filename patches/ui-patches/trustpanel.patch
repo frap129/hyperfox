@@ -1,16 +1,17 @@
 Various visual improvements to the trustpanel
 ---
 diff --git a/browser/themes/shared/controlcenter/panel.css b/browser/themes/shared/controlcenter/panel.css
-index 7ebf7f1592..498a252515 100644
+index 7ebf7f1..34a18f3 100644
 --- a/browser/themes/shared/controlcenter/panel.css
 +++ b/browser/themes/shared/controlcenter/panel.css
-@@ -903,6 +903,138 @@
+@@ -903,6 +903,139 @@
    padding-block-end: var(--space-small);
  }
  
 +/* Trustpanel improvements */
 +.trustpanel-card-main,
-+#trustpanel-etp-description {
++#trustpanel-etp-description,
++#trackercount-toggle-section {
 +  display: none !important;
 +}
 +
