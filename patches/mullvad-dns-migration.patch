@@ -1,10 +1,10 @@
 Add a notification that the Mullvad DNS service is being discontinued. Adapted from https://gitlab.torproject.org/tpo/applications/mullvad-browser/-/merge_requests/263
 ---
 diff --git a/browser/base/content/browser-main.js b/browser/base/content/browser-main.js
-index 7afae15b92..8cbad136e8 100644
+index ae3e9264e4..7c42a698c7 100644
 --- a/browser/base/content/browser-main.js
 +++ b/browser/base/content/browser-main.js
-@@ -30,6 +30,7 @@
+@@ -27,6 +27,7 @@
    Services.scriptloader.loadSubScript("chrome://browser/content/places/places-menupopup.js", this);
    Services.scriptloader.loadSubScript("chrome://browser/content/search/autocomplete-popup.js", this);
    Services.scriptloader.loadSubScript("chrome://browser/content/search/searchbar.js", this);
@@ -86,10 +86,10 @@ index 0000000000..08731072dd
 +  );
 +});
 diff --git a/browser/base/jar.mn b/browser/base/jar.mn
-index 20d0edb1eb..81aeba8aa9 100644
+index a1822514af..b33934dd2d 100644
 --- a/browser/base/jar.mn
 +++ b/browser/base/jar.mn
-@@ -100,6 +100,7 @@ browser.jar:
+@@ -101,6 +101,7 @@ browser.jar:
          content/browser/spotlight.html                (content/spotlight.html)
          content/browser/spotlight.js                  (content/spotlight.js)
  *       content/browser/default-bookmarks.html        (content/default-bookmarks.html)
@@ -98,7 +98,7 @@ index 20d0edb1eb..81aeba8aa9 100644
  # L10n resources and overrides.
  % override chrome://global/locale/appstrings.properties chrome://browser/locale/appstrings.properties
 diff --git a/browser/components/ProfileDataUpgrader.sys.mjs b/browser/components/ProfileDataUpgrader.sys.mjs
-index d64682c7ae..f1f86631b0 100644
+index fa32cf8ed8..e37112c576 100644
 --- a/browser/components/ProfileDataUpgrader.sys.mjs
 +++ b/browser/components/ProfileDataUpgrader.sys.mjs
 @@ -1164,6 +1164,14 @@ export let ProfileDataUpgrader = {

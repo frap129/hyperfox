@@ -1,10 +1,10 @@
 Adjust the DRM and update strings
 ---
 diff --git a/browser/locales/en-US/browser/preferences/preferences.ftl b/browser/locales/en-US/browser/preferences/preferences.ftl
-index c89736e40d..cd1150da48 100644
+index 7556518dda..f169f57a48 100644
 --- a/browser/locales/en-US/browser/preferences/preferences.ftl
 +++ b/browser/locales/en-US/browser/preferences/preferences.ftl
-@@ -743,7 +743,7 @@ play-drm-content =
+@@ -685,7 +685,7 @@ play-drm-content =
      .label = Play DRM-controlled content
      .accesskey = P
  
@@ -13,7 +13,7 @@ index c89736e40d..cd1150da48 100644
  
  ## About Firefox
  
-@@ -764,7 +764,7 @@ update-application-updates-managed-by-os =
+@@ -706,7 +706,7 @@ update-application-updates-managed-by-os =
  
  # Variables:
  # $version (string) - Firefox version

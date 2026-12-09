@@ -1,28 +1,35 @@
 Replace the Firefox logo with our own in about:debugging
 ---
 diff --git a/devtools/client/aboutdebugging/src/actions/runtimes.js b/devtools/client/aboutdebugging/src/actions/runtimes.js
-index 52148f80b2..74eac40db7 100644
+index 26ced4d934..3a47502bb0 100644
 --- a/devtools/client/aboutdebugging/src/actions/runtimes.js
 +++ b/devtools/client/aboutdebugging/src/actions/runtimes.js
-@@ -71,9 +71,7 @@ async function getRuntimeIcon(runtime, channel) {
-     }
+@@ -75,16 +75,7 @@ async function getRuntimeIcon(runtime, channel) {
+     return "chrome://branding/content/about-logo.svg";
    }
  
--  return channel === "release" || channel === "beta" || channel === "aurora"
--    ? `chrome://devtools/skin/images/aboutdebugging-firefox-${channel}.svg`
--    : "chrome://devtools/skin/images/aboutdebugging-firefox-nightly.svg";
+-  switch (channel) {
+-    case "release":
+-      return "chrome://browser/content/logos/firefox.svg";
+-    case "beta":
+-      return "chrome://devtools/skin/images/aboutdebugging-firefox-beta.svg";
+-    case "aurora":
+-      return "chrome://devtools/skin/images/aboutdebugging-firefox-aurora.svg";
+-    default:
+-      return "chrome://devtools/skin/images/aboutdebugging-firefox-nightly.svg";
+-  }
 +  return "chrome://devtools/skin/images/aboutdebugging-firefox-librewolf.svg";
  }
  
  function onRemoteDevToolsClientClosed() {
 diff --git a/devtools/client/jar.mn b/devtools/client/jar.mn
-index 6c45a96da7..fd607cc0ad 100644
+index eadca54a65..770d4fbab0 100644
 --- a/devtools/client/jar.mn
 +++ b/devtools/client/jar.mn
-@@ -388,6 +388,7 @@ devtools.jar:
+@@ -387,6 +387,7 @@ devtools.jar:
+     skin/images/aboutdebugging-firefox-beta.svg (themes/images/aboutdebugging-firefox-beta.svg)
      skin/images/aboutdebugging-firefox-logo.svg (themes/images/aboutdebugging-firefox-logo.svg)
      skin/images/aboutdebugging-firefox-nightly.svg (themes/images/aboutdebugging-firefox-nightly.svg)
-     skin/images/aboutdebugging-firefox-release.svg (themes/images/aboutdebugging-firefox-release.svg)
 +    skin/images/aboutdebugging-firefox-librewolf.svg (themes/images/aboutdebugging-firefox-librewolf.svg)
      skin/images/aboutdebugging-globe-icon.svg (themes/images/aboutdebugging-globe-icon.svg)
      skin/images/aboutdebugging-information.svg (themes/images/aboutdebugging-information.svg)

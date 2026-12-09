@@ -23,7 +23,7 @@ index 22f03e99a8..65dc2a2ce9 100644
          },
  
 diff --git a/toolkit/xre/nsAppRunner.cpp b/toolkit/xre/nsAppRunner.cpp
-index acd570a672..eb412e98c9 100644
+index 6c033f07fc..f63621fd6b 100644
 --- a/toolkit/xre/nsAppRunner.cpp
 +++ b/toolkit/xre/nsAppRunner.cpp
 @@ -2266,9 +2266,6 @@ static void DumpHelp() {

@@ -1,7 +1,7 @@
 Various visual improvements to the trustpanel
 ---
 diff --git a/browser/themes/shared/controlcenter/panel.css b/browser/themes/shared/controlcenter/panel.css
-index 9adefb8a96..8fbac02121 100644
+index 7ebf7f1592..498a252515 100644
 --- a/browser/themes/shared/controlcenter/panel.css
 +++ b/browser/themes/shared/controlcenter/panel.css
 @@ -903,6 +903,138 @@

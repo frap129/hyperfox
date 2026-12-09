@@ -1,7 +1,7 @@
 Add `about:librewolf` easter egg page
 ---
 diff --git a/docshell/base/nsAboutRedirector.cpp b/docshell/base/nsAboutRedirector.cpp
-index ce1b280..3d91e04 100644
+index dddede3..2858b70 100644
 --- a/docshell/base/nsAboutRedirector.cpp
 +++ b/docshell/base/nsAboutRedirector.cpp
 @@ -155,6 +155,8 @@ static const RedirEntry kRedirMap[] = {
@@ -13,9 +13,20 @@ index ce1b280..3d91e04 100644
  #if !defined(ANDROID) && !defined(XP_WIN)
      {"webauthn", "chrome://global/content/aboutWebauthn.html",
       nsIAboutModule::ALLOW_SCRIPT | nsIAboutModule::IS_SECURE_CHROME_UI},
-
+diff --git a/docshell/build/components.conf b/docshell/build/components.conf
+index 25e46c2..c4382cb 100644
+--- a/docshell/build/components.conf
++++ b/docshell/build/components.conf
+@@ -15,6 +15,7 @@ about_pages = [
+     'credits',
+     'fingerprintingprotection',
+     'httpsonlyerror',
++    'librewolf',
+     'license',
+     'logging',
+     'logo',
 diff --git a/toolkit/content/jar.mn b/toolkit/content/jar.mn
-index 2591420..34131aa 100644
+index cf24e46..7884c4c 100644
 --- a/toolkit/content/jar.mn
 +++ b/toolkit/content/jar.mn
 @@ -63,6 +63,8 @@ toolkit.jar:
@@ -27,17 +38,3 @@ index 2591420..34131aa 100644
     content/global/preferencesBindings.js
     content/global/preferences/AsyncSetting.mjs  (preferences/AsyncSetting.mjs)
     content/global/preferences/Preference.mjs    (preferences/Preference.mjs)
-
-diff --git a/docshell/build/components.conf b/docshell/build/components.conf
-index 66a5ff8..04d2573 100644
---- a/docshell/build/components.conf
-+++ b/dochsell/build/components.conf
-@@ -15,6 +15,7 @@ about_pages = [
-     'credits',
-     'fingerprintingprotection',
-     'httpsonlyerror',
-+    'librewolf',
-     'license',
-     'logging',
-     'logo',
-

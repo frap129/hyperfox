@@ -1,10 +1,10 @@
 Fixes wrong rounding behavior with RFP on GTK platforms
 ---
 diff --git a/xpfe/appshell/AppWindow.cpp b/xpfe/appshell/AppWindow.cpp
-index f4a03d3955..0568feb5df 100644
+index 25995df7d1..5c219ce41e 100644
 --- a/xpfe/appshell/AppWindow.cpp
 +++ b/xpfe/appshell/AppWindow.cpp
-@@ -1044,6 +1044,11 @@ NS_IMETHODIMP AppWindow::ForceRoundedDimensions() {
+@@ -994,6 +994,11 @@ NS_IMETHODIMP AppWindow::ForceRoundedDimensions() {
    // Calculate the chrome UI size.
    CSSIntSize chromeSizeCSS = windowSizeCSS - contentSizeCSS;
  
