@@ -88,3 +88,20 @@ index 752e4e7063..2fe04348b7 100644
  #unified-extensions-panel {
    --uei-dot-horizontal-position-in-panel: calc(var(--uei-icon-size) / 2 + var(--panel-menuitem-padding-inline) - var(--uei-attention-dot-size) / 2);
    --uei-dot-vertical-position-in-panel: max(0px, calc(var(--panel-menuitem-padding-block) / 2 - var(--uei-attention-dot-size) / 2));
+diff --git a/browser/themes/shared/customizableui/panelUI-shared.css b/browser/themes/shared/customizableui/panelUI-shared.css
+index 84b1602..06e206e 100644
+--- a/browser/themes/shared/customizableui/panelUI-shared.css
++++ b/browser/themes/shared/customizableui/panelUI-shared.css
+@@ -61,6 +61,12 @@ panel toolbarseparator {
+   padding: var(--panel-separator-padding);
+ }
+ 
++/* Remove kit on "Create a new profile" view */
++#PanelUI-fxa-menu-create-profile-illustration {
++  height: 0 !important;
++  list-style-image: none !important;
++}
++
+ #PanelUI-menu-button {
+   &[badge-status] > .toolbarbutton-badge-stack > .toolbarbutton-badge {
+     display: flex;

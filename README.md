@@ -32,7 +32,7 @@ Build:
 
 <div align="center">
 
-![Librewolf Logo](./patches/pref-pane/category-librewolf.svg)
+<img width="256" height="256" src="./themes/browser/branding/librewolf/content/about-logo.svg" alt="LibreWolf Logo"/>
 
 # LibreWolf
 
