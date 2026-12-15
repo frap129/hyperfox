@@ -1,7 +1,7 @@
 .POSIX:
 .PHONY: help version release bootstrap build run package tarball clean
 
-VERSION = 162.0
+VERSION = 162.0.1
 RELEASE = 1
 
 TARGET=
